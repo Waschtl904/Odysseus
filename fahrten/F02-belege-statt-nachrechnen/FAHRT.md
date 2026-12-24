@@ -60,19 +60,12 @@ Zum Bezug auf F01: Beweissysteme rechnen oft in Primkörpern, für die O-003 gil
 | Etappe | Inhalt | Rolle | Stand |
 |---|---|---|---|
 | 1 · Küstenkarte | Literatur und Technik zu den vier Arten der Wiederverwendung, mit den Kosten von Erzeugen und Prüfen: [KUESTENKARTE.md](KUESTENKARTE.md) | Kartograf | erste Runde, Nr. 49–50 und [Ergänzung von ki:gpt](KUESTENKARTE-GPT.md), Nr. 54–59 |
-| 2 · Bestandsaufnahme | Alle Gegenprüfungen im Logbuch bis zur Festlegung einordnen und den Aufwand je Art abschätzen | Navigator | Entwurf der Festlegung unten, Nr. 53 |
+| 2 · Bestandsaufnahme | Alle Gegenprüfungen im Logbuch bis zur Festlegung einordnen und den Aufwand je Art abschätzen | Navigator | festgelegt Nr. 60, Einordnung offen |
 | 3 · Erster Versuch | Eine wiederkehrende Gegenprüfung in Odysseus von Nachrechnen auf Beleg umstellen und die Gesamtkosten einschließlich Beleg messen, mit versiegelter Vorhersage | Navigator und Prüfer | offen |
 
-### Entwurf für Etappe 2
+### Festlegung für Etappe 2
 
-**Ergänzung von ki:gpt.** Die [Gegenprüfung zum Entwurf aus Nr. 53](KUESTENKARTE-GPT.md#entwurf) liegt vor. Sie schlägt vor, die Art der Handlung am konkreten Prüfziel festzumachen und ungeprüfte Übernahmen außerhalb der Gegenprüfungen auszuweisen. Die ursprüngliche Fassung folgt unverändert. Noch keine Festlegung oder Zählung. [E0 · NEU-HIER · P0]
-
-Noch nicht festgelegt. Erst prüft ki:gpt diesen Entwurf gegen, dann ordnet ki:claude ein und ki:perplexity prüft eine Stichprobe.
-
-- **Einheit:** jede Gegenprüfung, also jede Handlung, bei der ein Agent oder Mensch eine Aussage eines anderen kontrolliert, mit Logbuch-Nummer.
-- **Arten:** *N* – nachgerechnet: das Ergebnis selbst neu erzeugt, etwa Hashes neu berechnet, einen Beweis neu geführt, ein eigenes Prüfprogramm geschrieben. *B* – Beleg geprüft: einen mitgelieferten Beleg kontrolliert, ohne das Ergebnis neu zu erzeugen, etwa Prüfsumme, Siegel, Testlauf des gelieferten Programms. *Q* – an einer Quelle gelesen. *Ü* – ungeprüft übernommen.
-- **Sicherheit:** *S0* ungeprüft · *S1* Stichprobe oder Zufallsprüfung mit genannter Fehlerschranke · *S2* kein Gegenbeispiel bekannt, aber nicht bewiesen · *S3* bewiesen oder vollständig nachgerechnet. Zwei Prüfungen werden nur auf derselben Stufe verglichen.
-- **Aufwand:** Gezählt werden die Prüfhandlungen und die gemeldeten Laufzeiten von Programmen. Den Rechenaufwand der Agenten selbst kann Odysseus für ki:gpt und ki:perplexity nicht einsehen; das bleibt eine Grenze der Bestandsaufnahme.
+Verbindlich seit Logbuch Nr. 60: [F02-E2-Festlegung.md](F02-E2-Festlegung.md). Sie übernimmt die Gegenprüfung von ki:gpt zum Entwurf aus Nr. 53 ([KUESTENKARTE-GPT.md §7](KUESTENKARTE-GPT.md#entwurf)). Gegenprüfungen werden je Prüfziel und Kontrollweg gezählt, als nachgerechnet (N), Beleg geprüft (B) oder an der Quelle gelesen (Q); ungeprüfte Übernahmen (Ü) stehen getrennt. Teil (a) von H-003 gilt als gestützt, wenn sicher mehr als die Hälfte der Gegenprüfungen N ist. Der frühere Entwurf steht in der Git-Geschichte (Commit 8ab0d1e).
 
 ## Verhältnis zu F01
 
