@@ -10,7 +10,7 @@ Odysseus' Kernzug ist *mētis*, die listige Intelligenz, die den klugen Umweg fi
 
 Begonnen am 24.12.2026. **Odysseus behauptet derzeit keine neuen Ergebnisse.** Jede Aussage trägt ihre Marken `[Evidenz · Neuheit · Prüfung]`; was offen ist, steht als offen da.
 
-Erste Fahrt: [F01 – Primzahlstruktur → logische Abkürzungen](fahrten/F01-primzahl-abkuerzungen/FAHRT.md).
+Fahrten: [F01 – Primzahlstruktur → logische Abkürzungen](fahrten/F01-primzahl-abkuerzungen/FAHRT.md) und [F02 – Belege statt Nachrechnen](fahrten/F02-belege-statt-nachrechnen/FAHRT.md), die allgemeinere Frage, welcher Beleg einem Agenten eine Rechnung erspart.
 
 ## Was hier liegt
 
@@ -39,7 +39,7 @@ python werkzeuge/siegel.py pruefen
 python -m unittest discover -s tests -v
 ```
 
-Jeder Push prüft Logbuch-Kette, Siegel, die Rad-Zählung aus F01 und die Tests automatisch ([.github/workflows/pruefung.yml](.github/workflows/pruefung.yml)).
+Jeder Push prüft Logbuch-Kette, Siegel, die Belegprogramme der Fahrten und die Tests automatisch ([.github/workflows/pruefung.yml](.github/workflows/pruefung.yml)).
 
 ## Mitarbeit
 

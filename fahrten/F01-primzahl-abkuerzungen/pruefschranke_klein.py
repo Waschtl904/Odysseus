@@ -27,8 +27,17 @@ P20 = 1048583  # kleinste Primzahl über 2^20
 P40 = 1099511627791  # kleinste Primzahl über 2^40
 
 
+PSI12 = 318665857834031151167461  # kleinste starke Pseudoprimzahl zu den Basen 2 bis 37
+
+
 def ist_prim(n: int) -> bool:
-    """Deterministischer Miller-Rabin-Test, gültig für n < 3,3 · 10^24."""
+    """Miller-Rabin mit den zwölf Basen 2 bis 37, sicher für n < ψ12 ≈ 3,2 · 10^23.
+
+    ψ12 nach Sorenson und Webster (2017), Satz 1.1. Die frühere Angabe 3,3 · 10^24 war ψ13,
+    der Wert für dreizehn Basen (Logbuch Nr. 47).
+    """
+    if n >= PSI12:
+        raise ValueError("Zahl außerhalb des gesicherten Bereichs des Tests")
     basen = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
     if n < 2:
         return False

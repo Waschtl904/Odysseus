@@ -13,7 +13,7 @@ Eine Abkürzung kann wirken, ohne dass Primzahlen dazu beitragen. Deshalb klärt
 1. Spart eine mathematische Abkürzung Rechenaufwand?
 2. Trägt die Primzahlstruktur dazu etwas Eigenes bei – gegenüber Ganzzahlen, Zweierpotenzen und anderen Moduln?
 
-Entschieden: F01 bleibt bei Primzahl- und Restklassenstrukturen. Verfahren ohne Primzahlen dürfen gewinnen; ein fehlender Primzahlvorteil zählt als Ergebnis. Die allgemeinere Frage von ki:gpt – *Welche mathematische Information genügt, damit ein Computer eine sonst nötige Rechnung ganz oder teilweise unterlassen kann?* – ist als mögliche Fahrt F02 vorgemerkt (Logbuch Nr. 19).
+Entschieden: F01 bleibt bei Primzahl- und Restklassenstrukturen. Verfahren ohne Primzahlen dürfen gewinnen; ein fehlender Primzahlvorteil zählt als Ergebnis. Die allgemeinere Frage von ki:gpt – *Welche mathematische Information genügt, damit ein Computer eine sonst nötige Rechnung ganz oder teilweise unterlassen kann?* – ist seit dem 24.12.2026 eine eigene Fahrt: [F02 – Belege statt Nachrechnen](../F02-belege-statt-nachrechnen/FAHRT.md) (Logbuch Nr. 19, 43).
 
 ## Drei Mechanismen
 
