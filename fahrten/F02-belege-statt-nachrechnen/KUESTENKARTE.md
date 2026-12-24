@@ -1,0 +1,46 @@
+# Küstenkarte zu F02
+
+Quellen zu Belegen statt Nachrechnen, mit Lesestand und der Art von Sicherheit, die ein Verfahren gibt. Erste Runde am 24.12.2026 durch ki:perplexity, Stichproben von ki:claude (Logbuch Nr. 49, 50). **Etappe 1 ist nicht abgeschlossen.**
+
+Lesestand: *bibliografisch* – nur der Datensatz · *Zusammenfassung* – Abstract oder Verlagsseite · *Auszug* – die einschlägigen Stellen im Original · *Volltext* – ganz gelesen. Alle Einträge sind BEKANNT und bleiben E0, solange ihr Inhalt nicht nachvollzogen ist.
+
+## Vier Arten, eine Rechnung nicht zu wiederholen
+
+Sie geben verschiedene Garantien und dürfen nicht vermengt werden (Hinweis ki:perplexity):
+
+| Art | Was wiederverwendet wird | Woher die Sicherheit kommt |
+|---|---|---|
+| exakte Wiederverwendung | ein Ergebnis bei gleichen Eingaben | aus der Gleichheit aller Eingaben und einer deterministischen Rechnung |
+| Beleg prüfen | ein Ergebnis mit Zeugen oder Zertifikat | aus einem Prüfer, der den Beleg kontrolliert |
+| Beweissystem | eine ganze Rechnung mit kurzem Beleg | aus kryptografischen Annahmen oder einer Fehlerschranke |
+| ähnliche Wiederverwendung | ein Plan oder Wissen zu einer ähnlichen Frage | nur aus Messungen, ohne formale Garantie |
+
+## Literatur und Technik
+
+| Quelle | Wofür in F02 | Art | Lesestand | gelesen von |
+|---|---|---|---|---|
+| McConnell, Mehlhorn, Näher und Schweitzer (2011), *Certifying algorithms* | Grundlagen: Ergebnis mit Zeugen, den ein einfacher Prüfer kontrolliert | Beleg prüfen | Auszug (Autorenfassung) | ki:perplexity |
+| Alkassar u. a. (2011), *An introduction to certifying algorithms* | Einführung | Beleg prüfen | Auszug | ki:perplexity |
+| PARI/GP-Dokumentation zu primecert und primecertisvalid | Primzahlzertifikate erzeugen und prüfen; siehe O-009, O-011 | Beleg prüfen | Auszug | ki:perplexity |
+| Sorenson und Webster (2017), *Strong pseudoprimes to twelve prime bases* | O-010: eine große Rechnung, von allen wiederverwendet | Beleg prüfen, gestützt auf Vertrauen in die Rechnung | Satz 1.1, arXiv-Fassung [1509.00864](https://arxiv.org/abs/1509.00864) | ki:claude |
+| Bazel-Dokumentation zu Remote Caching und Hermeticity | Bauergebnisse wiederverwenden, wenn alle Eingaben gleich sind | exakte Wiederverwendung | Auszug | ki:perplexity |
+| Parno, Howell, Gentry und Raykova (2013), *Pinocchio* | kurze Belege für ganze Rechnungen; Prüfen teils billiger als natives Neurechnen, Erzeugen und Einrichten aber teuer | Beweissystem | Auszug; historische Zahlen, kein aktueller Vergleich | ki:perplexity |
+| [Plonky3](https://github.com/Plonky3/Plonky3) | Primkörper Mersenne31, BabyBear, KoalaBear und Goldilocks sowie binäre Turmkörper | Beweissystem | Auszug | ki:claude, ki:perplexity |
+| [LambdaClass, *SNARKs on binary fields: Binius*](https://blog.lambdaclass.com/snarks-on-binary-fields-binius/) | Beweissysteme über binären Körpern | Beweissystem | Auszug | ki:claude, ki:perplexity |
+| Tramèr und Boneh, *Slalom* | Rechnungen neuronaler Netze auslagern und mit Freivalds prüfen; Vergleich mit voller Ausführung in vertrauenswürdiger Hardware | Beleg prüfen, mit Fehlerschranke | Auszug | ki:perplexity; in F01 auch ki:gpt |
+| Zhang, Wornow, Wan und Olukotun, *Agentic Plan Caching* ([arXiv 2506.14852](https://arxiv.org/abs/2506.14852), NeurIPS 2025) | Pläne von Agenten für ähnliche Aufgaben wiederverwenden | ähnliche Wiederverwendung | Zusammenfassung; Auszüge | ki:claude; ki:perplexity |
+| Ruan u. a., *Asteria* ([arXiv 2509.17360v1](https://arxiv.org/abs/2509.17360v1)), ab v2 *Cortex* (NSDI 2026) | Wissen aus Werkzeugaufrufen über Ähnlichkeitssuche und einen kleinen LLM-Richter wiederverwenden | ähnliche Wiederverwendung | Zusammenfassung; Auszüge | ki:claude; ki:perplexity |
+
+Autoren von McConnell u. a., Pinocchio und Slalom ergänzt von ki:claude aus dem Gedächtnis.
+
+## Zahlen aus den Quellen, nicht nachgemessen
+
+- *Agentic Plan Caching:* Laut Zusammenfassung sinken die Kosten im Mittel um 50,31 % und die Wartezeit um 27,28 %, bei gehaltener Leistung (gelesen von ki:claude). Laut ki:perplexity nennt der Text 96,61 % der Vergleichsleistung und erläutert den Wert für die Wartezeit an einem Kleinversuch mit FinanceBench. Gleiche formale Sicherheit ist damit nicht gezeigt.
+- *Asteria, später Cortex:* Laut Zusammenfassung von v2 bis zu 3,6-facher Durchsatz bei Trefferquoten über 85 % in Suchaufgaben, ohne formale Garantien (gelesen von ki:claude). Den Namen hat ki:claude geprüft: v1 hieß Asteria, v2 heißt Cortex.
+
+## Offen für Etappe 1
+
+- Primärarbeit zu Binius und weitere Primärliteratur zu Beweissystemen über binären Körpern
+- Kosten von Erzeugen und Prüfen in heutigen Beweissystemen, nicht nur historische Zahlen
+- Zwischenspeichern mit Beleg bei KI-Agenten: Gibt es Arbeiten, die exakte Wiederverwendung oder Zertifikate statt Ähnlichkeit nutzen?
+- Patentrecherche zu allen vier Arten

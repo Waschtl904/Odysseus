@@ -3,6 +3,7 @@
 
 Misst für je eine zufällige Primzahl mit 100, 200, 300 und 400 Stellen in PARI/GP:
 - den Schnelltest ispseudoprime (BPSW, für den kein Gegenbeispiel bekannt ist),
+- einen Beweis ohne Zertifikat mit isprime (O-011),
 - das Erzeugen eines ECPP-Zertifikats mit primecert,
 - das Prüfen dieses Zertifikats mit primecertisvalid,
 und zum Vergleich einen Miller-Rabin-Test einer 64-Bit-Zahl in reinem Python.
@@ -54,17 +55,19 @@ def main() -> int:
     print(f"PARI {pari.version()}; 64-Bit-Zahl 2^61 − 1, Miller-Rabin in Python: "
           f"{(time.perf_counter() - start) / 10000 * 1e3:.2f} ms")
     print(f"{'Stellen':>7} {'Schnelltest':>12} {'Beweis prüfen':>14} {'Beweis erzeugen':>16} "
-          f"{'Erzeugen/Prüfen':>16} {'Prüfen/Schnelltest':>19}")
+          f"{'nur Beweis':>11} {'Erzeugen/Prüfen':>16} {'Prüfen/Schnelltest':>19}")
     for stellen in (100, 200, 300, 400):
         pari(f"p = nextprime(random(10^{stellen}))")
         t_schnell, _ = zeit("ispseudoprime(p)", 20)
+        t_beweis, _ = zeit("isprime(p)")
         t_erzeugen, _ = zeit("c = primecert(p)")
         t_pruefen, gueltig = zeit("primecertisvalid(c)", 3)
         if not gueltig:
             print("Zertifikat ungültig")
             return 1
         print(f"{stellen:>7} {t_schnell * 1e3:>9.2f} ms {t_pruefen * 1e3:>11.1f} ms "
-              f"{t_erzeugen * 1e3:>13.0f} ms {t_erzeugen / t_pruefen:>15.0f}× {t_pruefen / t_schnell:>18.0f}×")
+              f"{t_erzeugen * 1e3:>13.0f} ms {t_beweis * 1e3:>8.0f} ms "
+              f"{t_erzeugen / t_pruefen:>15.0f}× {t_pruefen / t_schnell:>18.0f}×")
     return 0
 
 
