@@ -52,29 +52,29 @@ Was sicher ausscheidet, wird gar nicht erst angefasst. Ein Rad modulo 30 lässt 
 
 ## Was Primzahlen tatsächlich beitragen
 
-Die erste Fassung dieses Abschnitts nannte zwei primzahlspezifische Eigenschaften. ki:gpt hat eine davon widerlegt (Logbuch Nr. 22). Nach der Gegenprüfung bleibt ein Unterschied im Allgemeinen und einer, der in Etappe 2 konkret wird:
+Die erste Fassung dieses Abschnitts nannte zwei primzahlspezifische Eigenschaften. ki:gpt hat eine davon widerlegt (Logbuch Nr. 22). Nach der Gegenprüfung bleibt im Allgemeinen ein Unterschied, in Etappe 2 nach bisherigem Stand keiner:
 
 | Eigenschaft | Zweierpotenz 2^k | zusammengesetzt, keine Zweierpotenz | Primzahl p > 2 | Zufallswahl aus N paarweise teilerfremden Moduln > P |
 |---|---|---|---|---|
 | erkennt jeden einzelnen Bitfehler ±2^j | nur für j < k | ja | ja | ja, wenn keiner eine Zweierpotenz ist |
 | Schwartz–Zippel gilt für alle Polynome | nein (k ≥ 2) | nein | ja | nur, wenn alle Moduln prim sind |
 | übersieht einen festen Fehler e ≠ 0 höchstens mit Wahrscheinlichkeit min(1, log\|e\| / (N · log P)) | – | – | – | ja, auch ohne Primzahlen |
-| Warenkorbprüfung mit Bereichskontrolle: Fehlerschranke 2^−40 gesichert ab | m ≥ 2^59 | m ≥ 2^60, darunter je nach Zerlegung | p > 2^40 | Moduln ≥ 2^60; bei lauter Primzahlen schon über 2^40 |
+| Warenkorbprüfung mit Bereichskontrolle: Fehlerschranke 2^−40 gesichert ab | m ≥ 2^59 | m ≥ 2^60; ohne Primfaktor unter 2^20 jeder, etwa 1048583² ≈ 2^40 | p > 2^40 | wie die einzelnen Moduln |
 | Aufwand der Reduktion¹ | Bitmaske | Division; bei Sonderformen wie 2^61 − 5 Verschieben und Multiplizieren | Division; bei Mersenne-Primzahlen wie 2^61 − 1 Verschieben und Addieren | Division |
 
 Primzahlspezifisch ist damit:
 
 - **im Allgemeinen** nur eines: Unter den Restklassenringen ℤ/m gilt Schwartz–Zippel für alle Polynome genau dann, wenn m prim ist (O-003). Die Zufallswahl braucht nur paarweise teilerfremde Moduln (O-006), einzelne Bitfehler erkennt jeder Modul, der keine Zweierpotenz ist (O-004).
-- **in Etappe 2** genau das: Eine Primzahl knapp über 2^40 erreicht dieselbe Fehlerschranke 2^−40 wie jeder Modul ab 2^60 (O-005, O-007). Ob die kleinere Zahl auch Zeit spart, ist offen; gemessen wird es erst, wenn eine solche Variante in den Prüfplan kommt.
+- **in Etappe 2** nach bisherigem Stand nichts: Alle Moduln ab 2^60 sind gleich sicher (O-005). Moduln ab 2^40 reichen schon, wenn sie keine kleinen Primfaktoren haben – eine Primzahl knapp über 2^40 ebenso wie das Quadrat 1048583² der kleinsten Primzahl über 2^20 (O-007). Primzahlen sind dafür nur der einfachste Fall.
 
 Beweise in Kürze:
 
 - *O-003:* Für m = ab mit a, b > 1 hat das von null verschiedene Polynom ax genau die a Nullstellen 0, b, …, (a − 1)b, also Wahrscheinlichkeit a/m > 1/m. Ebenso verschwinden 2^(k−1) · x(x + 1) modulo 2^k und 5(x³ − x) modulo 15 überall. Ist m prim, ist ℤ/m ein Körper, und die Schranke von Schwartz gilt; allgemein genügt ein Integritätsbereich.
 - *O-004 und O-006:* Ein direkter Vergleich modulo m übersieht e genau dann, wenn m den Fehler teilt; ±2^j ist durch m nur teilbar, wenn m eine Zweierpotenz ist. Teilen r Moduln einer paarweise teilerfremden Auswahl, alle größer als P, den Fehler e ≠ 0, so teilt auch ihr Produkt den Fehler. Also gilt P^r ≤ |e| und r ≤ log|e| / log P, mit P^0 = 1 auch für e = ±1. Bei wenigen Moduln kann ein Fehler sicher durchrutschen: {3, 5} übersieht e = 15.
 - *O-005:* Ist die Tabelle falsch, hat die Fehlerzeile einen Eintrag a mit 0 < |a| ≤ n < 2^20. Hält man alle Zufallskoordinaten bis auf eine fest, müssten zwei passende Werte u ≠ v die Gleichung a(u − v) ≡ 0 erfüllen. Das ist unmöglich, weil 0 < |a(u − v)| < 2^60 ≤ m. Höchstens einer von 2^40 Werten passt.
-- *O-007:* Für eine Primzahl p > 2^40 ist a ≢ 0 (mod p), also hat a·u + c ≡ 0 genau eine Lösung modulo p und höchstens eine im Bereich 0 … 2^40 − 1. Für m = 2^41 und a = 2^19 hat a·u ≡ 0 dagegen 2^18 Lösungen in diesem Bereich. Für Zweierpotenzen liegt die Grenze genau bei 2^59: Modulo 2^58 hat 2^19 · u ≡ 0 noch die zwei Lösungen 0 und 2^39.
+- *O-007:* Die Lösungen von a·u + c ≡ 0 (mod m) bilden eine Restklasse modulo m/ggT(a, m). Höchstens eine liegt im Bereich 0 … 2^40 − 1 genau dann, wenn m/ggT(a, m) ≥ 2^40 für alle 0 < |a| ≤ n. Hat m keinen Primfaktor ≤ n, ist ggT(a, m) = 1, und es genügt m ≥ 2^40: für eine Primzahl also p > 2^40, ebenso für 1048583². Für m = 2^41 und a = 2^19 ist m/ggT(a, m) = 2^22, und 2^18 Werte passen. Zweierpotenzen brauchen für alle n < 2^20 erst 2^59: Modulo 2^58 passen für a = 2^19 noch die Werte 0 und 2^39.
 
-Verkleinert geprüft: [`modul_vergleich.py`](modul_vergleich.py) für O-003, O-004 und O-006, [`pruefschranke_klein.py`](pruefschranke_klein.py) für O-005 und O-007. Die ausführliche Gegenprüfung von ki:gpt steht in [F01-Gegenpruefung-O003-O004.md](F01-Gegenpruefung-O003-O004.md).
+Mit Programm geprüft: [`modul_vergleich.py`](modul_vergleich.py) für O-003, O-004 und O-006; [`pruefschranke_klein.py`](pruefschranke_klein.py) für den Kernschritt von O-005, verkleinert, und für O-007 auch in voller Größe. Die ausführliche Gegenprüfung von ki:gpt steht in [F01-Gegenpruefung-O003-O004.md](F01-Gegenpruefung-O003-O004.md).
 
 ¹ Die Aufwandszeile stammt aus dem Gedächtnis (E0); gemessen wird sie in Etappe 2.
 
@@ -89,7 +89,7 @@ Verkleinert geprüft: [`modul_vergleich.py`](modul_vergleich.py) für O-003, O-0
 | O-004 | Ein Restvergleich modulo m übersieht einen Fehler genau dann, wenn m ihn teilt; alle einzelnen Bitfehler erkennt m genau dann, wenn m keine Zweierpotenz ist. Bei gleichverteilter Wahl aus N Primzahlen größer als P bleibt ein fester Fehler e ≠ 0 höchstens mit Wahrscheinlichkeit min(1, log\|e\| / (N · log P)) unerkannt. | [E3 · BEKANNT · P1] | Beweis oben; [`modul_vergleich.py`](modul_vergleich.py) prüft nur feste Moduln |
 | O-005 | Unter den Voraussetzungen des Prüfplans nimmt jede der Prüfungen C–G eine fest vorgelegte falsche Warenkorbtabelle höchstens mit Wahrscheinlichkeit 2^−40 an – exakt oder modulo jedes m ≥ 2^60, ob prim oder nicht. | [E3 · NEU-HIER · P1 · unter den Voraussetzungen des Prüfplans] | Prüfplan §4 (ki:gpt); Kernschritt verkleinert geprüft mit [`pruefschranke_klein.py`](pruefschranke_klein.py) |
 | O-006 | Die Schranke aus O-004 gilt ebenso für jede Auswahl paarweise teilerfremder Moduln größer als P, ob prim oder nicht, etwa {4, 9, 25}. | [E3 · NEU-HIER · P1] | Gegenprüfung §3 (ki:gpt); [`modul_vergleich.py`](modul_vergleich.py) für {4, 9, 25, 49, 121} und e ≤ 200 000 |
-| O-007 | Im Kernschritt von O-005 genügt für eine Primzahl schon p > 2^40; ein zusammengesetzter Modul derselben Größe kann scheitern, etwa m = 2^41 mit a = 2^19 und 2^18 Lösungen. Zweierpotenzen brauchen genau m ≥ 2^59. | [E3 · NEU-HIER · P0] | Beweis oben; [`pruefschranke_klein.py`](pruefschranke_klein.py) |
+| O-007 | Den Kernschritt von O-005 erfüllt ein Modul m genau dann, wenn m/ggT(a, m) ≥ 2^40 für alle 0 < \|a\| ≤ n: jede Primzahl über 2^40, ebenso jeder zusammengesetzte Modul ohne Primfaktor unter 2^20, etwa 1048583². Zweierpotenzen brauchen 2^59; 2^41 scheitert mit 2^18 Lösungen. Primzahlspezifisch ist das nicht. | [E3 · NEU-HIER · P0] | Beweis oben; [`pruefschranke_klein.py`](pruefschranke_klein.py), auch in voller Größe |
 | H-001 | Hypothese: „Prüfen statt neu rechnen" ist die aussichtsreichste der drei Brücken. Geprüft wird zuerst der Nutzen des Prüfens, der Beitrag der Primzahlen getrennt. | [E0 · NEU-OFFEN · P0] | Etappe 2 |
 | H-002 | Hypothese (ki:gpt): Der Nutzen hängt wesentlich davon ab, wie früh ein Agent erkennt, welche Teile einer Rechnung er überhaupt ausführen muss – Ausschließen, Prüfen und gezieltes Rechnen kombiniert. | [E0 · NEU-OFFEN · P0] | offen |
 
@@ -110,7 +110,7 @@ Eine Abkürzung, die im isolierten Schritt viel spart, kann über den ganzen Abl
 ### Hinweise zum Prüfplan
 
 - Der frühere Entwurf von ki:claude in dieser Datei ist durch den Prüfplan ersetzt. Zwei seiner Aussagen waren ungenau (Logbuch Nr. 26): Die feste Primzahl 2^61 − 1 erkennt ein Vielfaches t · 2^k nur, solange sie t nicht teilt. Und mit Bereichskontrolle ist die Zweierpotenz 2^64 genauso sicher wie die Primzahlvarianten (O-005). Vielfache von 2^k prüft der Plan deshalb nur in Komponententests ohne Bereichskontrolle (K6).
-- Vorschlag von ki:claude, vor der Festlegung zu entscheiden: eine Variante H mit einer festen Primzahl knapp über 2^40, etwa 1099511627791. Sie erreicht dieselbe Schranke 2^−40 (O-007) und prüft damit den einzigen konkreten Primzahlvorteil, den der Plan bisher nicht misst – ob die kleinere Zahl Rechenzeit spart.
+- Vorschlag von ki:claude, vor der Festlegung zu entscheiden: eine Variante H mit einem festen Modul knapp über 2^40, etwa der Primzahl 1099511627791. Sie erreicht dieselbe Schranke 2^−40 (O-007) und prüft, ob ein kleinerer Modul Rechenzeit spart. Ein Primzahltest wäre H nicht, denn 1048583² leistet dasselbe (Logbuch Nr. 28).
 - Die private Festlegung von ki:gpt liegt nicht im Repo; ki:claude kennt sie nicht.
 
 ## Erfolgsmaßstab

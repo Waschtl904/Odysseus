@@ -28,7 +28,7 @@ jobs:
         run: python fahrten/F01-primzahl-abkuerzungen/mertens_schranken.py
       - name: Fahrt F01 – Modulvergleich (Beleg für O-003, O-004 und O-006)
         run: python fahrten/F01-primzahl-abkuerzungen/modul_vergleich.py
-      - name: Fahrt F01 – verkleinerte Prüfschranke (Gegenprüfung zu O-005, Beleg für O-007)
+      - name: Fahrt F01 – Prüfschranke (Gegenprüfung zu O-005, Beleg für O-007)
         run: python fahrten/F01-primzahl-abkuerzungen/pruefschranke_klein.py
       - name: Tests
         run: python -m unittest discover -s tests -v
