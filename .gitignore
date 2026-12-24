@@ -1,0 +1,9 @@
+# Versiegelte Vorhersagen: Klartext und Salz bleiben bis zum Aufdecken privat
+.versiegelt/
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+Thumbs.db

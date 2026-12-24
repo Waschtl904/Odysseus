@@ -1,0 +1,28 @@
+name: Pruefung
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      # Dieselben per Commit gepinnten Actions wie in objekt-x-programm
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Keine versiegelten Klartexte im Repo
+        run: test ! -e .versiegelt
+      - name: Logbuch-Kette
+        run: python werkzeuge/logbuch.py pruefen
+      - name: Siegel
+        run: python werkzeuge/siegel.py pruefen
+      - name: Fahrt F01 – Rad-Zählung (Beleg für O-001 und O-002a)
+        run: python fahrten/F01-primzahl-abkuerzungen/rad_zaehlung.py
+      - name: Tests
+        run: python -m unittest discover -s tests -v

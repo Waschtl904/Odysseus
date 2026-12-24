@@ -1,0 +1,2 @@
+# Einheitliche Zeilenenden, damit Fingerabdrücke und Hashes auf Windows und Linux gleich bleiben
+* text=auto eol=lf

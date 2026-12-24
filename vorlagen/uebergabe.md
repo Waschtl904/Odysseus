@@ -1,0 +1,19 @@
+# Übergabe-Block
+
+Am Ende einer Arbeitsrunde ausgeben, spätestens wenn der Mensch „Übergabe" schreibt. Den Logbuch-Stand liefert `python werkzeuge/logbuch.py stand`; ohne Zugriff „unbekannt" eintragen.
+
+```
+=== ODYSSEUS-ÜBERGABE ===
+Von: ki:…              Datum: JJJJ-MM-TT        Fahrt: Fxx
+Logbuch-Stand: Nr. … · <12 Zeichen Hash>   (oder: unbekannt)
+Gelesen: …
+Nicht gelesen: …
+Getan: …
+Ergebnisse: … [Evidenz · Neuheit · Prüfung]
+Grenzen: …
+Offene Fragen: …
+Nächster Schritt (Vorschlag): …
+=== ENDE ===
+```
+
+Der empfangende Agent wiederholt zuerst Absender, Datum, Fahrt und Logbuch-Stand und meldet Abweichungen ([protokoll/uebergabe.md](../protokoll/uebergabe.md)).
