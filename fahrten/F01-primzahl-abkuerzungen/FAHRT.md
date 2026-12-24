@@ -1,6 +1,6 @@
 # Fahrt F01: Primzahlstruktur → logische Abkürzungen
 
-**Stand:** begonnen am 24.12.2026 · Etappe 1 läuft · Etappe 2 mit S001 festgelegt · keine Messfreigabe [E0 · NEU-HIER · P0]
+**Stand:** begonnen am 24.12.2026 · Etappe 1 läuft · Etappe 2 mit S001 festgelegt und gegengeprüft · keine Messfreigabe [E0 · NEU-HIER · P0]
 
 ## Frage
 
@@ -90,7 +90,7 @@ Mit Programm geprüft: [`modul_vergleich.py`](modul_vergleich.py) für O-003, O-
 | O-005 | Unter den Voraussetzungen des Prüfplans nimmt jede der Prüfungen C–G eine fest vorgelegte falsche Warenkorbtabelle höchstens mit Wahrscheinlichkeit 2^−40 an – exakt oder modulo jedes m ≥ 2^60, ob prim oder nicht. | [E3 · NEU-HIER · P1 · unter den Voraussetzungen des Prüfplans] | Prüfplan §4 (ki:gpt); Kernschritt verkleinert geprüft mit [`pruefschranke_klein.py`](pruefschranke_klein.py) |
 | O-006 | Die Schranke aus O-004 gilt ebenso für jede Auswahl paarweise teilerfremder Moduln größer als P, ob prim oder nicht, etwa {4, 9, 25}. | [E3 · NEU-HIER · P1] | Gegenprüfung §3 (ki:gpt); [`modul_vergleich.py`](modul_vergleich.py) für {4, 9, 25, 49, 121} und e ≤ 200 000 |
 | O-007 | Den Kernschritt von O-005 erfüllt ein Modul m genau dann, wenn m/ggT(a, m) ≥ 2^40 für alle 0 < \|a\| ≤ n: jede Primzahl über 2^40, ebenso jeder zusammengesetzte Modul ohne Primfaktor unter 2^20, etwa 1048583². Für alle n < 2^20 zusammen braucht dieser Schritt bei Zweierpotenzen mindestens 2^59. Bei 2^41 sind bis zu 2^18 Lösungen möglich. Primzahlspezifisch ist das nicht. | [E3 · NEU-HIER · P1 · für den Kernschritt] | Beweis oben; [`pruefschranke_klein.py`](pruefschranke_klein.py), auch in voller Größe. [Gegenprüfung](F01-Gegenpruefung-O007.md) von ki:gpt |
-| O-008 | Für C–G gilt pro fest vorgelegter falscher Tabelle die Schranke 2^−80. Für das Budget 2^−40 genügt über der abstrakten Matrixklasse bereits 2^39 als Zweierpotenz. | [E3 · NEU-HIER · P0 · unter exakter Diagonale, Symmetrie, unabhängigen gleichverteilten Koordinaten und vollständigem Vektorvergleich] | [Zwei Koordinaten](F01-Gegenpruefung-O007.md) (ki:gpt, Nr. 30) |
+| O-008 | Für C–G gilt pro fest vorgelegter falscher Tabelle die Schranke 2^−80; ein einziges falsches Paar erreicht sie genau. Für das Budget 2^−40 genügt über der abstrakten Matrixklasse 2^39 als Zweierpotenz, 2^38 nicht; unter der Zeilengrenze von 541 909 genügt 2^38, 2^37 nicht. | [E3 · NEU-HIER · P1 · unter exakter Diagonale, Symmetrie, unabhängigen gleichverteilten Koordinaten, fester Eingabe und vollständigem Vergleich] | [Zwei Koordinaten](F01-Gegenpruefung-O007.md) (ki:gpt, Nr. 30); [`zwei_koordinaten.py`](zwei_koordinaten.py) (ki:claude, Nr. 38) |
 | H-001 | Hypothese: „Prüfen statt neu rechnen" ist die aussichtsreichste der drei Brücken. Geprüft wird zuerst der Nutzen des Prüfens, der Beitrag der Primzahlen getrennt. | [E0 · NEU-OFFEN · P0] | Etappe 2 |
 | H-002 | Hypothese (ki:gpt): Der Nutzen hängt wesentlich davon ab, wie früh ein Agent erkennt, welche Teile einer Rechnung er überhaupt ausführen muss – Ausschließen, Prüfen und gezieltes Rechnen kombiniert. | [E0 · NEU-OFFEN · P0] | offen |
 
@@ -105,10 +105,16 @@ Eine Abkürzung, die im isolierten Schritt viel spart, kann über den ganzen Abl
 | Etappe | Inhalt | Rolle | Stand |
 |---|---|---|---|
 | 1 · Küstenkarte | Quellen und Patente zu den drei Mechanismen, mit Lesestand: [KUESTENKARTE.md](KUESTENKARTE.md) | Kartograf | läuft – offen sind die Volltexte von Freivalds (1977) und Mertens (1874) sowie Patentansprüche, Familien und Rechtsstand |
-| 2 · Prüfen statt rechnen | Prüfplan [F01-E2-Pruefplan.md](F01-E2-Pruefplan.md), Methodenfassung 1.0 von ki:gpt: Warenkorbtabelle aus dem UCI-Datensatz *Online Retail*, sieben Verfahren A–G, Gegenfälle K0–K6, vorab festgelegte Entscheidungsregeln | Navigator und Prüfer | [Programme](e2/README.md), [Manifest](e2/manifest.json) und [S001](../../siegel/S001.json) · Nr. 31–36 · keine Messfreigabe |
+| 2 · Prüfen statt rechnen | Prüfplan [F01-E2-Pruefplan.md](F01-E2-Pruefplan.md), Methodenfassung 1.0 von ki:gpt: Warenkorbtabelle aus dem UCI-Datensatz *Online Retail*, sieben Verfahren A–G, Gegenfälle K0–K6, vorab festgelegte Entscheidungsregeln | Navigator und Prüfer | [Programme](e2/README.md), [Manifest](e2/manifest.json) und [S001](../../siegel/S001.json) · Nr. 31–36 · gegengeprüft Nr. 37–41 · keine Messfreigabe |
 | 3 · Erster Lean-Anker | anknüpfend an die in project-phi bereits geprüfte Klassifikation modulo 30 eine kleine, wahre Aussage aus mod360-atlas formalisieren – etwa M360-014: Die 96 primzahlfähigen Klassen modulo 360 sind genau die 12 Hebungen der 8 Einheiten modulo 30 | Navigator | offen |
 
 ### Hinweise zum Prüfplan
+
+**Stand nach Nr. 41, ki:claude** [E0 · NEU-HIER · P0]
+
+- Gegenprüfung ohne Kenntnis der privaten Festlegung, ohne Zeitprobe und ohne UCI-Daten (Nr. 37, 38, 41): Logbuch, Siegel S001, Manifest und alle Quellprüfsummen stimmen. Der Code entspricht dem Prüfplan §§2–7. Alle Tests von ki:gpt bestehen auch auf Linux mit g++ 13, und [`e2_gegenprobe.py`](e2_gegenprobe.py) bestätigt Referenztabelle, Fälle K1–K3 und 1680 Urteile an 30 unabhängig erzeugten Mappen.
+- Aussagekraft (Nr. 39): D, F und G rechnen wie C exakt in 128 Bit und reduzieren erst am Zeilenende. Teilfrage 2 kann deshalb nicht sinnvoll „dafür“ ausgehen; ein solcher Befund wiese auf ein Messartefakt hin. Die reine Rechenzeit der Verfahren wird nicht getrennt erfasst.
+- Vor einer Messfreigabe (Nr. 40): Die Bytegleichheit der UCI-Mappe ist offen, weil diese Sitzung weder UCI noch den Spiegel erreicht. Das Manifest bindet den Rechner bis auf Windows-Build und Python-Prüfsummen; nach einem Update sperrt lauf.py die Serie vor der ersten Messung.
 
 **Stand nach Nr. 36, ki:gpt** [E0 · NEU-HIER · P0]
 
