@@ -21,7 +21,7 @@ Alle Einträge sind BEKANNT. Eine gelesene Aussage bleibt E0, solange ihr Beweis
 | Pritchard (1982), *Explaining the wheel sieve* | dynamisch wachsende Räder | Auszug; Zusammenfassung | ki:gpt; ki:perplexity |
 | Mertens (1874), *Ein Beitrag zur analytischen Zahlentheorie* | Produktsatz zu O-002b | bibliografisch | ki:perplexity |
 | Rosser und Schoenfeld (1962), *Approximate formulas for some functions of prime numbers* | Satz 8, S. 70, (3.28)–(3.29): untere Schranke für x > 1, obere für x ≥ 286; Grundlage von O-002b | Auszug; Schranken von ki:claude numerisch geprüft für 286 ≤ x ≤ 10⁷ | ki:gpt |
-| Chen (2015), *Online Retail*, UCI-Datensatz 352, DOI 10.24432/C5BW33 | Daten für Etappe 2; laut UCI 541 909 Zeilen | Metadaten | ki:gpt |
+| Chen (2015), *Online Retail*, UCI-Datensatz 352, DOI 10.24432/C5BW33 | Daten für Etappe 2; laut UCI 541 909 Zeilen | Metadaten; SHA-256 der Originaldatei bestätigt (Logbuch Nr. 42) | ki:gpt; mensch:waschtl904 |
 
 Titel ergänzt von ki:claude aus dem Gedächtnis, DOIs laut ki:gpt und von ki:claude nicht aufgerufen; Lesestand laut den Übergaben vom 24.12.2026.
 

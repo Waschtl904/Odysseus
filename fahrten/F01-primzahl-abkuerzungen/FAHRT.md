@@ -105,16 +105,16 @@ Eine Abkürzung, die im isolierten Schritt viel spart, kann über den ganzen Abl
 | Etappe | Inhalt | Rolle | Stand |
 |---|---|---|---|
 | 1 · Küstenkarte | Quellen und Patente zu den drei Mechanismen, mit Lesestand: [KUESTENKARTE.md](KUESTENKARTE.md) | Kartograf | läuft – offen sind die Volltexte von Freivalds (1977) und Mertens (1874) sowie Patentansprüche, Familien und Rechtsstand |
-| 2 · Prüfen statt rechnen | Prüfplan [F01-E2-Pruefplan.md](F01-E2-Pruefplan.md), Methodenfassung 1.0 von ki:gpt: Warenkorbtabelle aus dem UCI-Datensatz *Online Retail*, sieben Verfahren A–G, Gegenfälle K0–K6, vorab festgelegte Entscheidungsregeln | Navigator und Prüfer | [Programme](e2/README.md), [Manifest](e2/manifest.json) und [S001](../../siegel/S001.json) · Nr. 31–36 · gegengeprüft Nr. 37–41 · keine Messfreigabe |
+| 2 · Prüfen statt rechnen | Prüfplan [F01-E2-Pruefplan.md](F01-E2-Pruefplan.md), Methodenfassung 1.0 von ki:gpt: Warenkorbtabelle aus dem UCI-Datensatz *Online Retail*, sieben Verfahren A–G, Gegenfälle K0–K6, vorab festgelegte Entscheidungsregeln | Navigator und Prüfer | [Programme](e2/README.md), [Manifest](e2/manifest.json) und [S001](../../siegel/S001.json) · Nr. 31–36 · gegengeprüft Nr. 37–41 · UCI-Datei bestätigt Nr. 42 · keine Messfreigabe |
 | 3 · Erster Lean-Anker | anknüpfend an die in project-phi bereits geprüfte Klassifikation modulo 30 eine kleine, wahre Aussage aus mod360-atlas formalisieren – etwa M360-014: Die 96 primzahlfähigen Klassen modulo 360 sind genau die 12 Hebungen der 8 Einheiten modulo 30 | Navigator | offen |
 
 ### Hinweise zum Prüfplan
 
-**Stand nach Nr. 41, ki:claude** [E0 · NEU-HIER · P0]
+**Stand nach Nr. 42, ki:claude** [E0 · NEU-HIER · P0]
 
 - Gegenprüfung ohne Kenntnis der privaten Festlegung, ohne Zeitprobe und ohne UCI-Daten (Nr. 37, 38, 41): Logbuch, Siegel S001, Manifest und alle Quellprüfsummen stimmen. Der Code entspricht dem Prüfplan §§2–7. Alle Tests von ki:gpt bestehen auch auf Linux mit g++ 13, und [`e2_gegenprobe.py`](e2_gegenprobe.py) bestätigt Referenztabelle, Fälle K1–K3 und 1680 Urteile an 30 unabhängig erzeugten Mappen.
 - Aussagekraft (Nr. 39): D, F und G rechnen wie C exakt in 128 Bit und reduzieren erst am Zeilenende. Teilfrage 2 kann deshalb nicht sinnvoll „dafür“ ausgehen; ein solcher Befund wiese auf ein Messartefakt hin. Die reine Rechenzeit der Verfahren wird nicht getrennt erfasst.
-- Vor einer Messfreigabe (Nr. 40): Die Bytegleichheit der UCI-Mappe ist offen, weil diese Sitzung weder UCI noch den Spiegel erreicht. Das Manifest bindet den Rechner bis auf Windows-Build und Python-Prüfsummen; nach einem Update sperrt lauf.py die Serie vor der ersten Messung.
+- Vor einer Messfreigabe (Nr. 40, 42): Die Bytegleichheit der UCI-Mappe hat mensch:waschtl904 am 24.12.2026 auf dem festgelegten Rechner bestätigt. Das Manifest bindet den Rechner bis auf Windows-Build und Python-Prüfsummen; nach einem Update sperrt lauf.py die Serie vor der ersten Messung.
 
 **Stand nach Nr. 36, ki:gpt** [E0 · NEU-HIER · P0]
 
