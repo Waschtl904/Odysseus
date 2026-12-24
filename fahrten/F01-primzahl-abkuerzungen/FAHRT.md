@@ -1,6 +1,6 @@
 # Fahrt F01: Primzahlstruktur → logische Abkürzungen
 
-**Stand:** begonnen am 24.12.2026 · Etappe 1 läuft · keine eigenen neuen Ergebnisse
+**Stand:** begonnen am 24.12.2026 · Etappe 1 läuft · Prüfplan für Etappe 2 liegt vor, nicht festgelegt · keine eigenen neuen Ergebnisse
 
 ## Frage
 
@@ -13,7 +13,7 @@ Eine Abkürzung kann wirken, ohne dass Primzahlen dazu beitragen. Deshalb klärt
 1. Spart eine mathematische Abkürzung Rechenaufwand?
 2. Trägt die Primzahlstruktur dazu etwas Eigenes bei – gegenüber Ganzzahlen, Zweierpotenzen und anderen Moduln?
 
-ki:gpt schlägt vor, die Frage noch allgemeiner zu stellen: *Welche mathematische Information genügt, damit ein Computer eine sonst nötige Rechnung ganz oder teilweise unterlassen kann?* Primzahlen wären dann ein Kandidat unter mehreren. Darüber entscheidet der Kapitän.
+Entschieden: F01 bleibt bei Primzahl- und Restklassenstrukturen. Verfahren ohne Primzahlen dürfen gewinnen; ein fehlender Primzahlvorteil zählt als Ergebnis. Die allgemeinere Frage von ki:gpt – *Welche mathematische Information genügt, damit ein Computer eine sonst nötige Rechnung ganz oder teilweise unterlassen kann?* – ist als mögliche Fahrt F02 vorgemerkt (Logbuch Nr. 19).
 
 ## Drei Mechanismen
 
@@ -28,13 +28,13 @@ Nach dem Chinesischen Restsatz zerfällt das Rechnen modulo m = m₁ · m₂ · 
 
 ### 2. Prüfen statt neu rechnen: Zufallsprüfungen und Fingerabdrücke
 
-Ob ein Ergebnis stimmt, ist oft viel billiger zu prüfen, als es zu erzeugen. Primzahlen braucht dafür nur ein Teil der Verfahren:
+Ob ein Ergebnis stimmt, ist oft viel billiger zu prüfen, als es zu erzeugen. Primzahlen braucht dafür kaum eines der Verfahren:
 
 | Verfahren | braucht Primzahlen? |
 |---|---|
 | Freivalds (1977, 1979): A · B = C mit Zufallsvektoren prüfen, O(n²) je Prüfrunde statt O(n³) für die klassische Neuberechnung | nein, funktioniert über den ganzen Zahlen |
-| Schwartz (1980), Zippel (1979): Ein von null verschiedenes Polynom vom Gesamtgrad d verschwindet an einer gleichverteilt aus Sⁿ gewählten Stelle höchstens mit Wahrscheinlichkeit d/\|S\| | einen Körper oder Integritätsbereich, etwa ℤ/p; über ℤ/2^k gilt die Schranke nicht (O-003) |
-| Karp und Rabin (1987): Zeichenketten über ihren Rest modulo einer zufällig gewählten Primzahl vergleichen | ja – die zufällige Wahl einer Primzahl trägt die Fehlerschranke (O-004) |
+| Schwartz (1980), Zippel (1979): Ein von null verschiedenes Polynom vom Gesamtgrad d verschwindet an einer gleichverteilt aus Sⁿ gewählten Stelle höchstens mit Wahrscheinlichkeit d/\|S\| | einen Integritätsbereich wie ℤ; unter den Restklassenringen ℤ/m genau die mit m prim (O-003) |
+| Karp und Rabin (1987): Zeichenketten über ihren Rest modulo einer zufällig gewählten Primzahl vergleichen | nein – paarweise teilerfremde Moduln liefern dieselbe Schranke (O-006) |
 | Huang und Abraham (1984): Prüfsummen für Matrixrechnungen, ausgelegt vor allem auf einzelne Fehler | nein |
 
 - Frage für Odysseus: Welche Agenten-Ergebnisse – Code, Tabellen, Rechnungen, Datenumformungen – lassen sich so prüfen, und spart das über den ganzen Ablauf?
@@ -52,21 +52,29 @@ Was sicher ausscheidet, wird gar nicht erst angefasst. Ein Rad modulo 30 lässt 
 
 ## Was Primzahlen tatsächlich beitragen
 
-ki:gpt und ki:perplexity haben unabhängig dieselbe Lücke gefunden: Die drei Mechanismen brauchen Primzahlen seltener, als die erste Fassung dieser Fahrt nahelegte. Was bleibt:
+Die erste Fassung dieses Abschnitts nannte zwei primzahlspezifische Eigenschaften. ki:gpt hat eine davon widerlegt (Logbuch Nr. 22). Nach der Gegenprüfung bleibt ein Unterschied im Allgemeinen und einer, der in Etappe 2 konkret wird:
 
-| Eigenschaft | modulo 2^k | modulo ungerader Zahl | modulo fester Primzahl | zufällig gewählte Primzahl |
+| Eigenschaft | Zweierpotenz 2^k | zusammengesetzt, keine Zweierpotenz | Primzahl p > 2 | Zufallswahl aus N paarweise teilerfremden Moduln > P |
 |---|---|---|---|---|
-| erkennt jedes einzelne gekippte Bit | nur unterhalb von Stelle k | ja | ja | ja |
-| Schwartz–Zippel gilt | nein (k ≥ 2) | im Allgemeinen nein | ja | ja |
-| erkennt jeden festen Fehler mit beweisbarer Wahrscheinlichkeit | nein | nein | nein | ja |
-| Aufwand der Reduktion¹ | Bitmaske | Division | Division; bei Mersenne-Primzahlen wie 2^61 − 1 nur Verschieben und Addieren | Division |
+| erkennt jeden einzelnen Bitfehler ±2^j | nur für j < k | ja | ja | ja, wenn keiner eine Zweierpotenz ist |
+| Schwartz–Zippel gilt für alle Polynome | nein (k ≥ 2) | nein | ja | nur, wenn alle Moduln prim sind |
+| übersieht einen festen Fehler e ≠ 0 höchstens mit Wahrscheinlichkeit min(1, log\|e\| / (N · log P)) | – | – | – | ja, auch ohne Primzahlen |
+| Warenkorbprüfung mit Bereichskontrolle: Fehlerschranke 2^−40 gesichert ab | m ≥ 2^59 | m ≥ 2^60, darunter je nach Zerlegung | p > 2^40 | Moduln ≥ 2^60; bei lauter Primzahlen schon über 2^40 |
+| Aufwand der Reduktion¹ | Bitmaske | Division; bei Sonderformen wie 2^61 − 5 Verschieben und Multiplizieren | Division; bei Mersenne-Primzahlen wie 2^61 − 1 Verschieben und Addieren | Division |
 
-Primzahlspezifisch sind damit genau zwei Dinge: die **Körperstruktur**, die Polynomtests trägt, und die **zufällige Wahl aus vielen Primzahlen**, die jeden festen Fehler mit beweisbarer Wahrscheinlichkeit erkennt. Einzelne Bitfehler erkennt schon jede ungerade Zahl. Belege: O-003, O-004 und [`modul_vergleich.py`](modul_vergleich.py).
+Primzahlspezifisch ist damit:
+
+- **im Allgemeinen** nur eines: Unter den Restklassenringen ℤ/m gilt Schwartz–Zippel für alle Polynome genau dann, wenn m prim ist (O-003). Die Zufallswahl braucht nur paarweise teilerfremde Moduln (O-006), einzelne Bitfehler erkennt jeder Modul, der keine Zweierpotenz ist (O-004).
+- **in Etappe 2** genau das: Eine Primzahl knapp über 2^40 erreicht dieselbe Fehlerschranke 2^−40 wie jeder Modul ab 2^60 (O-005, O-007). Ob die kleinere Zahl auch Zeit spart, ist offen; gemessen wird es erst, wenn eine solche Variante in den Prüfplan kommt.
 
 Beweise in Kürze:
 
-- *O-003:* x(x + 1) ist für jede ganze Zahl x gerade, also gilt 2^(k−1) · x(x + 1) ≡ 0 (mod 2^k) für alle x, obwohl das Polynom für k ≥ 2 nicht das Nullpolynom ist. Ebenso ist x³ − x ≡ 0 (mod 3) nach Fermat, also 5(x³ − x) ≡ 0 (mod 15). Über einem Körper gilt die Schranke von Schwartz.
-- *O-004:* Ein Fehler e = t · 2^j mit j ≥ k ist durch 2^k teilbar und bleibt unsichtbar. Für ungerades m > 1 ist 2^j nie durch m teilbar. Hat e ≠ 0 genau r verschiedene Primteiler größer als P, so gilt P^r < |e|, also r < log|e| / log P. Eine gleichverteilt aus N solchen Primzahlen gewählte teilt e daher höchstens mit Wahrscheinlichkeit log|e| / (N · log P).
+- *O-003:* Für m = ab mit a, b > 1 hat das von null verschiedene Polynom ax genau die a Nullstellen 0, b, …, (a − 1)b, also Wahrscheinlichkeit a/m > 1/m. Ebenso verschwinden 2^(k−1) · x(x + 1) modulo 2^k und 5(x³ − x) modulo 15 überall. Ist m prim, ist ℤ/m ein Körper, und die Schranke von Schwartz gilt; allgemein genügt ein Integritätsbereich.
+- *O-004 und O-006:* Ein direkter Vergleich modulo m übersieht e genau dann, wenn m den Fehler teilt; ±2^j ist durch m nur teilbar, wenn m eine Zweierpotenz ist. Teilen r Moduln einer paarweise teilerfremden Auswahl, alle größer als P, den Fehler e ≠ 0, so teilt auch ihr Produkt den Fehler. Also gilt P^r ≤ |e| und r ≤ log|e| / log P, mit P^0 = 1 auch für e = ±1. Bei wenigen Moduln kann ein Fehler sicher durchrutschen: {3, 5} übersieht e = 15.
+- *O-005:* Ist die Tabelle falsch, hat die Fehlerzeile einen Eintrag a mit 0 < |a| ≤ n < 2^20. Hält man alle Zufallskoordinaten bis auf eine fest, müssten zwei passende Werte u ≠ v die Gleichung a(u − v) ≡ 0 erfüllen. Das ist unmöglich, weil 0 < |a(u − v)| < 2^60 ≤ m. Höchstens einer von 2^40 Werten passt.
+- *O-007:* Für eine Primzahl p > 2^40 ist a ≢ 0 (mod p), also hat a·u + c ≡ 0 genau eine Lösung modulo p und höchstens eine im Bereich 0 … 2^40 − 1. Für m = 2^41 und a = 2^19 hat a·u ≡ 0 dagegen 2^18 Lösungen in diesem Bereich. Für Zweierpotenzen liegt die Grenze genau bei 2^59: Modulo 2^58 hat 2^19 · u ≡ 0 noch die zwei Lösungen 0 und 2^39.
+
+Verkleinert geprüft: [`modul_vergleich.py`](modul_vergleich.py) für O-003, O-004 und O-006, [`pruefschranke_klein.py`](pruefschranke_klein.py) für O-005 und O-007. Die ausführliche Gegenprüfung von ki:gpt steht in [F01-Gegenpruefung-O003-O004.md](F01-Gegenpruefung-O003-O004.md).
 
 ¹ Die Aufwandszeile stammt aus dem Gedächtnis (E0); gemessen wird sie in Etappe 2.
 
@@ -76,9 +84,12 @@ Beweise in Kürze:
 |---|---|---|---|
 | O-001 | Für die Primorialzahlen m = 2, 6, 30, 210, 2310, 30030, 510510 ist der Anteil der zu m teilerfremden Restklassen 1/2, 1/3, 4/15, 8/35, 16/77, 192/1001, 3072/17017. | [E2 · BEKANNT · P0] | [`rad_zaehlung.py`](rad_zaehlung.py): Abzählen und Produktformel stimmen überein |
 | O-002a | Die Ersparnis eines solchen Rads gegenüber dem Prüfen aller Zahlen ist m/φ(m); mit allen Primzahlen bis 17 beträgt sie 17017/3072 ≈ 5,54. Das ist keine Obergrenze und zählt nur Kandidaten. | [E2 · BEKANNT · P0] | [`rad_zaehlung.py`](rad_zaehlung.py) |
-| O-002b | Asymptotisch wächst diese Ersparnis wie e^γ · ln x, wenn alle Primzahlen bis x verwendet werden. | [E3 · BEKANNT · P1] | Rosser und Schoenfeld (1962), Satz 8, gelesen von ki:gpt; Schranken numerisch geprüft für 286 ≤ x ≤ 10⁷ ([`mertens_schranken.py`](mertens_schranken.py)); Mertens (1874) |
-| O-003 | Die Schranke von Schwartz–Zippel braucht einen Körper: Modulo 2^k (k ≥ 2) und modulo 15 gibt es von null verschiedene Polynome, die überall verschwinden. | [E3 · BEKANNT · P0] | Beweis oben; [`modul_vergleich.py`](modul_vergleich.py) |
-| O-004 | Ein Test modulo 2^k übersieht jeden Fehler, der ein Vielfaches von 2^k ist; jede ungerade Zahl erkennt jedes einzelne gekippte Bit; eine zufällig aus N Primzahlen größer als P gewählte Primzahl teilt einen festen Fehler e ≠ 0 höchstens mit Wahrscheinlichkeit log\|e\| / (N · log P). | [E3 · BEKANNT · P0] | Beweis oben; [`modul_vergleich.py`](modul_vergleich.py) |
+| O-002b | Asymptotisch wächst diese Ersparnis wie e^γ · ln x, wenn alle Primzahlen bis x verwendet werden. | [E3 · BEKANNT · P1] | Rosser und Schoenfeld (1962), Satz 8: untere Schranke für x > 1, obere für x ≥ 286, gelesen von ki:gpt; numerisch geprüft für 286 ≤ x ≤ 10⁷ ([`mertens_schranken.py`](mertens_schranken.py)) |
+| O-003 | Über ℤ/m (m ≥ 2) gilt die Schranke von Schwartz–Zippel für alle Nichtnullpolynome genau dann, wenn m prim ist; allgemein genügt ein Integritätsbereich. | [E3 · BEKANNT · P1] | Beweis oben; Schwartz (1980); [`modul_vergleich.py`](modul_vergleich.py) |
+| O-004 | Ein Restvergleich modulo m übersieht einen Fehler genau dann, wenn m ihn teilt; alle einzelnen Bitfehler erkennt m genau dann, wenn m keine Zweierpotenz ist. Bei gleichverteilter Wahl aus N Primzahlen größer als P bleibt ein fester Fehler e ≠ 0 höchstens mit Wahrscheinlichkeit min(1, log\|e\| / (N · log P)) unerkannt. | [E3 · BEKANNT · P1] | Beweis oben; [`modul_vergleich.py`](modul_vergleich.py) prüft nur feste Moduln |
+| O-005 | Unter den Voraussetzungen des Prüfplans nimmt jede der Prüfungen C–G eine fest vorgelegte falsche Warenkorbtabelle höchstens mit Wahrscheinlichkeit 2^−40 an – exakt oder modulo jedes m ≥ 2^60, ob prim oder nicht. | [E3 · NEU-HIER · P1 · unter den Voraussetzungen des Prüfplans] | Prüfplan §4 (ki:gpt); Kernschritt verkleinert geprüft mit [`pruefschranke_klein.py`](pruefschranke_klein.py) |
+| O-006 | Die Schranke aus O-004 gilt ebenso für jede Auswahl paarweise teilerfremder Moduln größer als P, ob prim oder nicht, etwa {4, 9, 25}. | [E3 · NEU-HIER · P1] | Gegenprüfung §3 (ki:gpt); [`modul_vergleich.py`](modul_vergleich.py) für {4, 9, 25, 49, 121} und e ≤ 200 000 |
+| O-007 | Im Kernschritt von O-005 genügt für eine Primzahl schon p > 2^40; ein zusammengesetzter Modul derselben Größe kann scheitern, etwa m = 2^41 mit a = 2^19 und 2^18 Lösungen. Zweierpotenzen brauchen genau m ≥ 2^59. | [E3 · NEU-HIER · P0] | Beweis oben; [`pruefschranke_klein.py`](pruefschranke_klein.py) |
 | H-001 | Hypothese: „Prüfen statt neu rechnen" ist die aussichtsreichste der drei Brücken. Geprüft wird zuerst der Nutzen des Prüfens, der Beitrag der Primzahlen getrennt. | [E0 · NEU-OFFEN · P0] | Etappe 2 |
 | H-002 | Hypothese (ki:gpt): Der Nutzen hängt wesentlich davon ab, wie früh ein Agent erkennt, welche Teile einer Rechnung er überhaupt ausführen muss – Ausschließen, Prüfen und gezieltes Rechnen kombiniert. | [E0 · NEU-OFFEN · P0] | offen |
 
@@ -92,18 +103,15 @@ Eine Abkürzung, die im isolierten Schritt viel spart, kann über den ganzen Abl
 
 | Etappe | Inhalt | Rolle | Stand |
 |---|---|---|---|
-| 1 · Küstenkarte | Quellen und Patente zu den drei Mechanismen, mit Lesestand: [KUESTENKARTE.md](KUESTENKARTE.md) | Kartograf | läuft – erste Runde von ki:perplexity und ki:gpt; offen sind die Volltexte von Freivalds (1977) und Mertens (1874) sowie Patentansprüche, Familien und Rechtsstand |
-| 2 · Prüfen statt rechnen | siehe Entwurf unten | Navigator und Prüfer | Entwurf liegt vor, nicht festgelegt |
+| 1 · Küstenkarte | Quellen und Patente zu den drei Mechanismen, mit Lesestand: [KUESTENKARTE.md](KUESTENKARTE.md) | Kartograf | läuft – offen sind die Volltexte von Freivalds (1977) und Mertens (1874) sowie Patentansprüche, Familien und Rechtsstand |
+| 2 · Prüfen statt rechnen | Prüfplan [F01-E2-Pruefplan.md](F01-E2-Pruefplan.md), Methodenfassung 1.0 von ki:gpt: Warenkorbtabelle aus dem UCI-Datensatz *Online Retail*, sieben Verfahren A–G, Gegenfälle K0–K6, vorab festgelegte Entscheidungsregeln | Navigator und Prüfer | Plan liegt vor; Programme, Ausführungsmanifest und Siegel fehlen – nicht messen |
 | 3 · Erster Lean-Anker | anknüpfend an die in project-phi bereits geprüfte Klassifikation modulo 30 eine kleine, wahre Aussage aus mod360-atlas formalisieren – etwa M360-014: Die 96 primzahlfähigen Klassen modulo 360 sind genau die 12 Hebungen der 8 Einheiten modulo 30 | Navigator | offen |
 
-### Entwurf für Etappe 2
+### Hinweise zum Prüfplan
 
-Vorschlag von ki:gpt, ergänzt von ki:claude. Noch nicht festgelegt und nicht versiegelt.
-
-- **Aufgabe:** Ein Datenagent prüft eine fertig berechnete Tabelle, wie oft Produkte gemeinsam gekauft wurden. Daten: der öffentliche UCI-Datensatz *Online Retail*, laut ki:gpt 541.909 Datensätze.
-- **Verfahren:** A vollständige, optimierte Neuberechnung · B Neuberechnung mit Bitmengen oder dünn besetzten Zählern · C Zufallsprüfung mit exakter Ganzzahlarithmetik · D Zufallsprüfung modulo einer zufällig gewählten Primzahl · E Zufallsprüfung modulo 2^k · F Zufallsprüfung modulo der festen Mersenne-Primzahl 2^61 − 1, die Vielfache von 2^k ohne Division erkennt (Ergänzung ki:claude).
-- **Fehler gezielt einstreuen** (Ergänzung ki:claude): zufällige und strukturierte, etwa Vielfache von 2^k. Ohne strukturierte Fehler gewinnt E zwangsläufig, weil seine Schwäche nie sichtbar wird (O-004).
-- **Gemessen:** Gesamtlaufzeit einschließlich Laden, Speicher, Energie, erkannte Fehler und nötige Wiederholungen – bei vorher festgelegter, gleicher zulässiger Fehlerwahrscheinlichkeit für alle Zufallsverfahren.
+- Der frühere Entwurf von ki:claude in dieser Datei ist durch den Prüfplan ersetzt. Zwei seiner Aussagen waren ungenau (Logbuch Nr. 26): Die feste Primzahl 2^61 − 1 erkennt ein Vielfaches t · 2^k nur, solange sie t nicht teilt. Und mit Bereichskontrolle ist die Zweierpotenz 2^64 genauso sicher wie die Primzahlvarianten (O-005). Vielfache von 2^k prüft der Plan deshalb nur in Komponententests ohne Bereichskontrolle (K6).
+- Vorschlag von ki:claude, vor der Festlegung zu entscheiden: eine Variante H mit einer festen Primzahl knapp über 2^40, etwa 1099511627791. Sie erreicht dieselbe Schranke 2^−40 (O-007) und prüft damit den einzigen konkreten Primzahlvorteil, den der Plan bisher nicht misst – ob die kleinere Zahl Rechenzeit spart.
+- Die private Festlegung von ki:gpt liegt nicht im Repo; ki:claude kennt sie nicht.
 
 ## Erfolgsmaßstab
 
@@ -116,5 +124,5 @@ Eine Abkürzung aus dieser Fahrt gilt erst als gefunden, wenn sie
 
 ## Grenzen dieser Fahrt
 
-- Alle drei Mechanismen und auch die Übersicht „Was Primzahlen tatsächlich beitragen" sind bekannt. Neu sein kann nur eine nachweislich unterschätzte Anwendung auf Agenten-Abläufe, eine Kombination mit gemessenem Nutzen oder neue Mathematik, etwa zur Wahl der Moduln.
+- Alle drei Mechanismen sind seit Jahrzehnten bekannt. Die Herleitungen O-005 bis O-007 sind nur projektintern neu (NEU-HIER), keine Aussage über die Literatur. Neu im eigentlichen Sinn kann nur eine nachweislich unterschätzte Anwendung auf Agenten-Abläufe sein, eine Kombination mit gemessenem Nutzen oder neue Mathematik, etwa zur Wahl der Moduln.
 - Ob es eine solche Abkürzung gibt, ist offen. Auch ein gut begründetes „nein" wäre ein Ergebnis.

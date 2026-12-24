@@ -68,7 +68,9 @@ Die Rollen sind ein Vorschlag, keine Pflicht. Entscheidend ist Regel 6: Was ein 
 | Kartograf | Quellen, Literatur, Patente – die Küstenkarte vor jeder Neuheitsbehauptung | ki:perplexity |
 | Navigator | Herleitung, Code, Messung | ki:claude oder ki:gpt |
 | Prüfer | unabhängige Gegenrechnung auf anderem Weg | der jeweils andere Agent |
-| Kapitän | Fragen, Entscheidungen, Freigaben, Veröffentlichung | mensch:waschtl904 |
+| Mentor | Fragen, Entscheidungen, Freigaben, Veröffentlichung | mensch:waschtl904 |
+
+*Mentor* ist in der Odyssee der Freund, dem Odysseus vor der Abfahrt sein ganzes Haus anvertraute. Der Name ersetzt seit dem 24.12.2026 „Kapitän" (Logbuch Nr. 18); die Aufgaben sind dieselben.
 
 ## Von der Fahrt zur Anwendung
 

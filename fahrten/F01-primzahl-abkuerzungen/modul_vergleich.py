@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
-"""Fahrt F01 – Beleg für O-003 und O-004: Was trägt ein Primzahlmodul gegenüber 2^k bei?
+"""Fahrt F01 – Beleg für O-003, O-004 und O-006: Was trägt ein Primzahlmodul bei?
 
-O-003  Die Schranke von Schwartz–Zippel braucht einen Körper.
-       Über ℤ/2^k (k ≥ 2) verschwindet das von null verschiedene Polynom 2^(k−1)·x·(x+1)
-       an jeder Stelle, über ℤ/15 ebenso 5x³ − 5x. Über ℤ/p (p prim) gilt die Schranke.
-O-004  Ein Test modulo 2^k übersieht jeden Fehler, der ein Vielfaches von 2^k ist,
-       etwa ein gekipptes Bit ab Stelle k. Jede ungerade Zahl m > 1 erkennt dagegen
-       jedes einzelne gekippte Bit, auch eine zusammengesetzte.
+O-003  Über ℤ/m gilt die Schranke von Schwartz–Zippel für alle Nichtnullpolynome genau dann,
+       wenn m prim ist. Beispiele: Über ℤ/2^k (k ≥ 2) verschwindet das von null verschiedene
+       Polynom 2^(k−1)·x·(x+1) an jeder Stelle, über ℤ/15 ebenso 5x³ − 5x.
+O-004  Ein Test modulo 2^k übersieht jeden Fehler, der ein Vielfaches von 2^k ist, etwa ein
+       gekipptes Bit ab Stelle k. Ein Modul, der keine Zweierpotenz ist, erkennt jedes
+       einzelne gekippte Bit, auch ein zusammengesetzter.
+O-006  Die Schranke min(1, log|e| / (N · log P)) gilt auch für paarweise teilerfremde,
+       zusammengesetzte Moduln; hier geprüft für {4, 9, 25, 49, 121} und e = 1 … 200 000.
 
-Geprüft wird erschöpfend für die genannten kleinen Fälle und für die angegebenen Fehlerlisten.
+Geprüft wird erschöpfend für die genannten Fälle; zufällige Auswahl aus einer Menge wird nicht
+simuliert, die Aussage über r/N stützt sich auf den Beweis in FAHRT.md.
 Bricht ab, wenn ein Ergebnis von der Erwartung abweicht.
 
 Nur Python-Standardbibliothek.
 """
+import math
 import sys
 
 
@@ -58,6 +62,18 @@ def main() -> int:
         print(f"  {name:<38} {bits:>12} von 64 {viel:>11} von 10.000")
         if (bits, viel) != (erwartet_bits, erwartet_vielfache):
             ok = False
+
+    print("O-006  Schranke für paarweise teilerfremde, auch zusammengesetzte Moduln")
+    auswahl, p_grenze = [4, 9, 25, 49, 121], 3
+    verstoesse = 0
+    for e in range(1, 200001):
+        r = sum(1 for m in auswahl if e % m == 0)
+        if r / len(auswahl) > min(1.0, math.log(e) / (len(auswahl) * math.log(p_grenze))) + 1e-12:
+            verstoesse += 1
+    print(f"  Auswahl {auswahl}, P = {p_grenze}, Fehler e = 1 … 200.000: {verstoesse} Verstöße")
+    if verstoesse:
+        ok = False
+
     if not ok:
         print("WIDERSPRUCH zur Erwartung.")
         return 1
