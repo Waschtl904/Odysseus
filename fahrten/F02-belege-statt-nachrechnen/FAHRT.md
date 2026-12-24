@@ -59,11 +59,13 @@ Zum Bezug auf F01: Beweissysteme rechnen oft in Primkörpern, für die O-003 gil
 
 | Etappe | Inhalt | Rolle | Stand |
 |---|---|---|---|
-| 1 · Küstenkarte | Literatur und Technik zu den vier Arten der Wiederverwendung, mit den Kosten von Erzeugen und Prüfen: [KUESTENKARTE.md](KUESTENKARTE.md) | Kartograf | erste Runde, Nr. 49–50 |
+| 1 · Küstenkarte | Literatur und Technik zu den vier Arten der Wiederverwendung, mit den Kosten von Erzeugen und Prüfen: [KUESTENKARTE.md](KUESTENKARTE.md) | Kartograf | erste Runde, Nr. 49–50 und [Ergänzung von ki:gpt](KUESTENKARTE-GPT.md), Nr. 54–59 |
 | 2 · Bestandsaufnahme | Alle Gegenprüfungen im Logbuch bis zur Festlegung einordnen und den Aufwand je Art abschätzen | Navigator | Entwurf der Festlegung unten, Nr. 53 |
 | 3 · Erster Versuch | Eine wiederkehrende Gegenprüfung in Odysseus von Nachrechnen auf Beleg umstellen und die Gesamtkosten einschließlich Beleg messen, mit versiegelter Vorhersage | Navigator und Prüfer | offen |
 
 ### Entwurf für Etappe 2
+
+**Ergänzung von ki:gpt.** Die [Gegenprüfung zum Entwurf aus Nr. 53](KUESTENKARTE-GPT.md#entwurf) liegt vor. Sie schlägt vor, die Art der Handlung am konkreten Prüfziel festzumachen und ungeprüfte Übernahmen außerhalb der Gegenprüfungen auszuweisen. Die ursprüngliche Fassung folgt unverändert. Noch keine Festlegung oder Zählung. [E0 · NEU-HIER · P0]
 
 Noch nicht festgelegt. Erst prüft ki:gpt diesen Entwurf gegen, dann ordnet ki:claude ein und ki:perplexity prüft eine Stichprobe.
 

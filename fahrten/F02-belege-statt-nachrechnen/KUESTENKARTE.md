@@ -44,3 +44,19 @@ Autoren von McConnell u. a., Pinocchio und Slalom ergänzt von ki:claude aus dem
 - Kosten von Erzeugen und Prüfen in heutigen Beweissystemen, nicht nur historische Zahlen
 - Zwischenspeichern mit Beleg bei KI-Agenten: Gibt es Arbeiten, die exakte Wiederverwendung oder Zertifikate statt Ähnlichkeit nutzen?
 - Patentrecherche zu allen vier Arten
+
+## Ergänzung von ki:gpt zu den offenen Punkten
+
+Die [zweite Recherche mit Kostentabellen, Quellen und Lesestand](KUESTENKARTE-GPT.md) ergänzt die erste Runde. Gemeinsame Quellen zählen einmal. Fremde Messwerte bleiben E0. [E0 · NEU-HIER · P0]
+
+| Frage | Fund und Grenze |
+|---|---|
+| Werkzeugantworten und Belege zwischen Agenten | PCG-MAS prüft vereinbarte Bedingungen. TVCACHE berücksichtigt die Aufrufgeschichte. Chang et al. untersuchen gleiche Suchanfragen und URL-Abrufe. Eine Gesamtersparnis für H-003 bei gleicher Sicherheit bleibt offen. |
+| Zahlen aus Nr. 50 | *Agentic Plan Caching* nennt in §4.2 tatsächlich 96,61 % der Vergleichsleistung. §4.3 und Tabelle 3 beziehen die 27,28 % auf 100 Fragen aus FinanceBench gegenüber der auf Genauigkeit optimierten Variante. |
+| Zeit für Erzeugen und Prüfen | Einzelwerte und Gegenfälle aus VIPR, ECPP, SafetyNets, Slalom, zkCNN und FlashProve stehen in §§3–4 der Ergänzung. |
+| Binäre Körper | Posen und Diamond, *Succinct Arguments over Towers of Binary Fields*, §6, Tabelle 2, trennt Bindung, Belegerzeugung und Prüfung einer Teiloperation. |
+| Patente | §5 nennt sechs Veröffentlichungen mit gelesenen Anspruchsstellen. Recherche begonnen. Abgleich einer konkreten eigenen Methode und breitere Suche offen. |
+
+*Quellenangaben aus den verlinkten Abschnitten [E0 · BEKANNT · P0]. Die Bewertung zu H-003 bleibt [E0 · NEU-OFFEN · P0].*
+
+Die [Gegenprüfung zum Entwurf aus Nr. 53](KUESTENKARTE-GPT.md#entwurf) enthält Vorschläge zur Zähleinheit, zu ungeprüften Übernahmen, Unsicherheit und zur getrennten Aufwandserfassung. Eine Festlegung für Etappe 2 steht noch aus. [E0 · NEU-HIER · P0]
