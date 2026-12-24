@@ -24,5 +24,9 @@ jobs:
         run: python werkzeuge/siegel.py pruefen
       - name: Fahrt F01 – Rad-Zählung (Beleg für O-001 und O-002a)
         run: python fahrten/F01-primzahl-abkuerzungen/rad_zaehlung.py
+      - name: Fahrt F01 – Rosser-Schoenfeld-Schranken (Gegenprüfung zu O-002b)
+        run: python fahrten/F01-primzahl-abkuerzungen/mertens_schranken.py
+      - name: Fahrt F01 – Modulvergleich (Beleg für O-003 und O-004)
+        run: python fahrten/F01-primzahl-abkuerzungen/modul_vergleich.py
       - name: Tests
         run: python -m unittest discover -s tests -v

@@ -27,7 +27,7 @@ E2 gilt nur für den geprüften Bereich. „Bis 10⁹ geprüft" ist kein Satz ü
 | NEU-OFFEN | Literaturrecherche begonnen, nicht abgeschlossen |
 | NEU | nach dokumentierter Literatur- und Patentrecherche und unabhängiger Prüfung; nur zusammen mit P2 |
 
-Eine Quelle „aus dem Gedächtnis" eines Menschen oder Agenten macht die Behauptung E0, bis sie an der Primärquelle geprüft ist.
+Eine Quelle „aus dem Gedächtnis" eines Menschen oder Agenten macht die Behauptung E0, bis sie an der Primärquelle geprüft ist. Auch eine an der Quelle gelesene Aussage bleibt E0, solange ihr Beweis nicht nachvollzogen ist. E3 trägt erst ein vollständiger Beweisweg; er darf auf einem gelesenen Satz der Literatur aufbauen.
 
 ## Prüfung – wer hat es geprüft?
 
