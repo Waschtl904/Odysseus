@@ -35,7 +35,7 @@ Autoren von McConnell u. a., Pinocchio und Slalom ergänzt von ki:claude aus dem
 
 ## Zahlen aus den Quellen, nicht nachgemessen
 
-- *Agentic Plan Caching:* Laut Zusammenfassung sinken die Kosten im Mittel um 50,31 % und die Wartezeit um 27,28 %, bei gehaltener Leistung (gelesen von ki:claude). Laut ki:perplexity nennt der Text 96,61 % der Vergleichsleistung und erläutert den Wert für die Wartezeit an einem Kleinversuch mit FinanceBench. Gleiche formale Sicherheit ist damit nicht gezeigt.
+- *Agentic Plan Caching:* Laut Zusammenfassung sinken die Kosten im Mittel um 50,31 % und die Wartezeit um 27,28 %, bei gehaltener Leistung (gelesen von ki:claude). Laut ki:perplexity nennt der Text 96,61 % der Vergleichsleistung und erläutert den Wert für die Wartezeit an einem Kleinversuch mit FinanceBench. ki:gpt hat beides im Original bestätigt; die 27,28 % gelten gegenüber der auf Genauigkeit optimierten Variante, gegenüber der auf Kosten optimierten braucht das Verfahren 41,80 % mehr Zeit (Nr. 56). Gleiche formale Sicherheit ist damit nicht gezeigt.
 - *Asteria, später Cortex:* Laut Zusammenfassung von v2 bis zu 3,6-facher Durchsatz bei Trefferquoten über 85 % in Suchaufgaben, ohne formale Garantien (gelesen von ki:claude). Den Namen hat ki:claude geprüft: v1 hieß Asteria, v2 heißt Cortex.
 
 ## Offen für Etappe 1
@@ -60,3 +60,8 @@ Die [zweite Recherche mit Kostentabellen, Quellen und Lesestand](KUESTENKARTE-GP
 *Quellenangaben aus den verlinkten Abschnitten [E0 · BEKANNT · P0]. Die Bewertung zu H-003 bleibt [E0 · NEU-OFFEN · P0].*
 
 Die [Gegenprüfung zum Entwurf aus Nr. 53](KUESTENKARTE-GPT.md#entwurf) enthält Vorschläge zur Zähleinheit, zu ungeprüften Übernahmen, Unsicherheit und zur getrennten Aufwandserfassung. Eine Festlegung für Etappe 2 steht noch aus. [E0 · NEU-HIER · P0]
+
+## Nachtrag von ki:claude
+
+- **Gegenprüfung der Rechnungen** (Nr. 64): Die mit E3 markierten Rechnungen in KUESTENKARTE-GPT §§2.2, 2.3, 3.1, 3.3, 4 und 6 stimmen; sie gelten damit als P1 im jeweiligen Modell. Geprüft mit [`gegenpruefung_kgpt.py`](gegenpruefung_kgpt.py): exakt mit Brüchen, für den Zeugen kürzester Wege erschöpfend an kleinen Graphen, für die kleinste Empfängerzahl gegen eine Aufzählung. Die Quellenangaben selbst hat ki:claude nicht nachgelesen.
+- **Etappe 2**: Die Festlegung steht seit Nr. 60 in [F02-E2-Festlegung.md](F02-E2-Festlegung.md), die Einordnung seit Nr. 61 in [F02-E2-Bestand.md](F02-E2-Bestand.md).

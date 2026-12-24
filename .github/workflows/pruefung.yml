@@ -42,5 +42,9 @@ jobs:
           python -B -S test_kern.py "$RUNNER_TEMP/kern.exe"
           python -B -S test_kern.py "$RUNNER_TEMP/kern.dll"
           python -B -S test_auswertung.py
+      - name: Fahrt F02 – Gegenprüfung der Rechnungen in KUESTENKARTE-GPT
+        run: python -B fahrten/F02-belege-statt-nachrechnen/gegenpruefung_kgpt.py
+      - name: Fahrt F02 – Bestandsaufnahme passt zum Skript (Etappe 2)
+        run: python -B fahrten/F02-belege-statt-nachrechnen/bestand.py --pruefen
       - name: Tests
         run: python -m unittest discover -s tests -v

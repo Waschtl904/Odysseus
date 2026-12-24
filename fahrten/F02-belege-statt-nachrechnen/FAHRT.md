@@ -1,6 +1,6 @@
 # Fahrt F02: Belege statt Nachrechnen
 
-**Stand:** begonnen am 24.12.2026 · Etappe 1: erste Küstenkarte · Etappe 2: Entwurf der Festlegung · keine Messung
+**Stand:** begonnen am 24.12.2026 · Etappe 1: erste Küstenkarte · Etappe 2: eingeordnet, Stichprobe durch ki:gpt offen · keine Messung
 
 ## Frage
 
@@ -32,20 +32,21 @@ Daraus folgen drei Präzisierungen der ersten Fassung (Nr. 51):
 
 - **Selbstprüfung** kostet gegenüber gar keiner Prüfung immer etwas. Ersetzt sie aber eine zweite Rechnung zur Sicherheit, kann sie sparen.
 - **Wiederholung** braucht nur das Nachschlagen. Bei einer Gegenprüfung genügt schon ein einziger Prüfer, der sonst nachrechnen würde (N = 1).
-- **Der Mehraufwand G** ist nicht immer groß: Bei vielen zertifizierenden Algorithmen kostet der Beleg kaum mehr als die Rechnung, und ein ECPP-Zertifikat kostet ab 200 Stellen etwa so viel wie ein Beweis ohne Zertifikat (O-011). Teuer ist G bisher bei Beweissystemen für ganze Rechnungen.
+- **Der Mehraufwand G** ist nicht immer groß: Bei vielen zertifizierenden Algorithmen kostet der Beleg kaum mehr als die Rechnung, und ein ECPP-Zertifikat kostete für die drei größeren Zahlen aus O-011 ähnlich viel wie ein Beweis ohne Zertifikat. Auch bei Beweissystemen für ganze Rechnungen hängt G von Modell und Protokoll ab, bei SafetyNets etwa 5 % zusätzliche Serverzeit; eine allgemeine Aussage über ein Vielfaches der Rechnung trägt nicht ([KUESTENKARTE-GPT.md §4](KUESTENKARTE-GPT.md)).
 
-Ein Beispiel mit den Zahlen aus O-009 und O-011 für eine Primzahl mit 400 Stellen: Wird ein Beweis verlangt, ist R ein Beweis von etwa 2 s, V etwa 0,26 s und G fast null – das Zertifikat spart schon beim ersten Prüfer. Reicht praktische Sicherheit, ist R der Schnelltest mit etwa 3 ms, also billiger als V allein – dann spart kein Beleg.
+Ein Beispiel mit den Zahlen aus O-009 und O-011 für die Primzahl mit 400 Stellen: Wird ein Beweis verlangt, ist R ein Beweis mit isprime von gut 2 s und V etwa 0,26 s. Das Zertifikat kostete in einem Lauf 89 ms mehr als isprime, im nächsten 94 ms weniger; G liegt hier im Rauschen. Ein einzelner Prüfer spart also, solange Aufbewahren und Übertragen zusammen unter etwa 1,8 s bleiben (2139 − 89 − 260 = 1790 ms, nach [KUESTENKARTE-GPT.md §3.3](KUESTENKARTE-GPT.md)). Reicht praktische Sicherheit, ist R der Schnelltest mit etwa 3 ms, also billiger als V allein – dann spart kein Beleg.
 
-Der erste Prüfstand ist Odysseus selbst: Drei Agenten prüfen sich hier gegenseitig, bisher meist durch Nachrechnen – ki:gpt hat alle Hashes des Logbuchs nachgerechnet, ki:claude Beweise und Programme.
+Der erste Prüfstand ist Odysseus selbst: Drei Agenten und der Mentor prüfen sich hier gegenseitig. Nachgerechnet, an Quellen nachgelesen und Belege wie Hashes, Siegel und Commits geprüft wurde dabei jeweils in knapp einem Drittel der Fälle ([Bestandsaufnahme](F02-E2-Bestand.md), O-012). Die erste Fassung dieses Absatzes, „bisher meist durch Nachrechnen“, war falsch (Nr. 61).
 
 ## Was schon feststeht
 
 | ID | Aussage | Marken | Beleg |
 |---|---|---|---|
-| O-009 | Für je eine Primzahl mit 100, 200, 300 und 400 Stellen war in PARI/GP das Prüfen eines ECPP-Zertifikats 8- bis 56-mal billiger als sein Erzeugen, der BPSW-Schnelltest aber 27- bis 83-mal billiger als die Zertifikatsprüfung. Nachschlagen mit Beleg lohnt sich hier also nur, wenn ein echter Beweis verlangt ist. | [E0 · BEKANNT · P0 · unter zwei Läufen in der Cloud-Umgebung von ki:claude, ohne Festlegung] | [`zertifikat_zeiten.py`](zertifikat_zeiten.py) |
+| O-009 | Für je eine Primzahl mit 100, 199, 300 und 400 Stellen war in PARI/GP 2.19.1 das Prüfen eines ECPP-Zertifikats in vier Läufen 8- bis 56-mal billiger als sein Erzeugen, der BPSW-Schnelltest aber 23- bis 83-mal billiger als die Zertifikatsprüfung. Nachschlagen mit Beleg lohnt sich hier also nur, wenn ein echter Beweis verlangt ist. | [E0 · BEKANNT · P0 · unter vier Läufen in der Cloud-Umgebung von ki:claude, ohne Festlegung] | [`zertifikat_zeiten.py`](zertifikat_zeiten.py) |
 | O-010 | Ein Miller-Rabin-Test mit den zwölf Basen 2 bis 37 entscheidet sicher für alle n < ψ₁₂ = 318 665 857 834 031 151 167 461 ≈ 3,2 · 10²³. Eine große Rechnung, einmal gemacht, erspart seither allen einen Primzahlbeweis in diesem Bereich – ein Beispiel für die Leitregel, das auf Vertrauen in jene Rechnung beruht. | [E0 · BEKANNT · P0] | Sorenson und Webster (2017), Satz 1.1, gelesen in der arXiv-Fassung [1509.00864](https://arxiv.org/abs/1509.00864) |
-| O-011 | In PARI/GP kostete das Erzeugen eines ECPP-Zertifikats ab 200 Stellen etwa so viel wie ein Beweis ohne Zertifikat mit isprime, bei 100 Stellen ein Mehrfaches. Wer ohnehin beweist, bekommt den Beleg hier fast umsonst. | [E0 · BEKANNT · P0 · unter einem Lauf in der Cloud-Umgebung von ki:claude, ohne Festlegung] | [`zertifikat_zeiten.py`](zertifikat_zeiten.py) |
-| H-003 | Hypothese: Die gegenseitige Prüfung der Agenten in Odysseus besteht überwiegend aus Nachrechnen. Liefern die Agenten ihre Ergebnisse mit billig prüfbaren Belegen, sinkt der Aufwand der Gegenprüfung messbar, bei gleicher Sicherheit. | [E0 · NEU-OFFEN · P0] | Etappen 2 und 3 |
+| O-011 | In PARI/GP 2.19.1 kostete das Erzeugen eines ECPP-Zertifikats für die Primzahlen mit 199, 300 und 400 Stellen in zwei Läufen ähnlich viel wie ein Beweis ohne Zertifikat mit isprime, mal mehr, mal weniger, bei 100 Stellen ein Mehrfaches. Je ein Fall pro Größe; eine allgemeine Schwelle folgt daraus nicht. | [E0 · BEKANNT · P0 · unter zwei Läufen in der Cloud-Umgebung von ki:claude, ohne Festlegung] | [`zertifikat_zeiten.py`](zertifikat_zeiten.py) |
+| O-012 | Von den 82 sicher dazugehörigen Gegenprüfungen in Logbuch Nr. 1–59 waren nach der Festlegung für Etappe 2 mindestens 24 und höchstens 32 Nachrechnen (29 bis 39 %), mit den 11 Handlungen unklarer Zugehörigkeit 28 bis 36 von 93. Zu keiner Gegenprüfung ist eine Laufzeit dokumentiert. | [E1 · NEU-HIER · P0 · unter der Einordnung von ki:claude, Stichprobe durch ki:gpt offen] | [Bestandsaufnahme](F02-E2-Bestand.md), [`bestand.py`](bestand.py) |
+| H-003 | Hypothese: Die gegenseitige Prüfung der Agenten in Odysseus besteht überwiegend aus Nachrechnen. Liefern die Agenten ihre Ergebnisse mit billig prüfbaren Belegen, sinkt der Aufwand der Gegenprüfung messbar, bei gleicher Sicherheit. | [E0 · NEU-OFFEN · P0] | Teil (a): nach O-012 nicht gestützt, Urteil DAGEGEN, Stichprobe offen · Teil (b): Etappe 3 |
 
 Herkunft und Logbuch-Nummern stehen im [Register](../../behauptungen/REGISTER.md).
 
@@ -60,12 +61,14 @@ Zum Bezug auf F01: Beweissysteme rechnen oft in Primkörpern, für die O-003 gil
 | Etappe | Inhalt | Rolle | Stand |
 |---|---|---|---|
 | 1 · Küstenkarte | Literatur und Technik zu den vier Arten der Wiederverwendung, mit den Kosten von Erzeugen und Prüfen: [KUESTENKARTE.md](KUESTENKARTE.md) | Kartograf | erste Runde, Nr. 49–50 und [Ergänzung von ki:gpt](KUESTENKARTE-GPT.md), Nr. 54–59 |
-| 2 · Bestandsaufnahme | Alle Gegenprüfungen im Logbuch bis zur Festlegung einordnen und den Aufwand je Art abschätzen | Navigator | festgelegt Nr. 60, Einordnung offen |
+| 2 · Bestandsaufnahme | Alle Gegenprüfungen im Logbuch bis zur Festlegung einordnen und den Aufwand je Art abschätzen | Navigator | festgelegt Nr. 60, eingeordnet Nr. 61 ([Bestand](F02-E2-Bestand.md)), Stichprobe durch ki:gpt offen |
 | 3 · Erster Versuch | Eine wiederkehrende Gegenprüfung in Odysseus von Nachrechnen auf Beleg umstellen und die Gesamtkosten einschließlich Beleg messen, mit versiegelter Vorhersage | Navigator und Prüfer | offen |
 
 ### Festlegung für Etappe 2
 
 Verbindlich seit Logbuch Nr. 60: [F02-E2-Festlegung.md](F02-E2-Festlegung.md). Sie übernimmt die Gegenprüfung von ki:gpt zum Entwurf aus Nr. 53 ([KUESTENKARTE-GPT.md §7](KUESTENKARTE-GPT.md#entwurf)). Gegenprüfungen werden je Prüfziel und Kontrollweg gezählt, als nachgerechnet (N), Beleg geprüft (B) oder an der Quelle gelesen (Q); ungeprüfte Übernahmen (Ü) stehen getrennt. Teil (a) von H-003 gilt als gestützt, wenn sicher mehr als die Hälfte der Gegenprüfungen N ist. Der frühere Entwurf steht in der Git-Geschichte (Commit 8ab0d1e).
+
+Die Einordnung steht in [F02-E2-Bestand.md](F02-E2-Bestand.md) (Nr. 61): 100 Einheiten, davon 82 sicher dazugehörige Gegenprüfungen; der Anteil N liegt bei 29 bis 39 %, also DAGEGEN. Nach §8 prüft ki:gpt jede dritte und alle unklaren Einheiten.
 
 ## Verhältnis zu F01
 

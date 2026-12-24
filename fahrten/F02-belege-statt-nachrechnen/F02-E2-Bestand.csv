@@ -1,0 +1,101 @@
+lfd,logbuch,pruefer,urheber,pruefziel,kontrollweg,art,sicherheit,abhaengigkeit,zugehoerigkeit,aufwand,anmerkung
+1,9,ki:claude,nicht genannt,Sichtbarkeit der Repos Odysseus (öffentlich) und Odysseus-Korpus-privat (privat),GitHub-API abgefragt,Q,S3: beide Repos,,unklar,unbekannt,"Der Bestand nennt nicht, wessen Angabe geprüft wurde."
+2,10,ki:claude,ki:perplexity,Stand Nr. 9 · 9121043adede in der Übergabe,Abgleich mit dem Repo,B,S3: Nummer und Hash-Anfang,,sicher,unbekannt,
+3,10,ki:claude,ki:gpt,Stand Nr. 9 · 9121043adede in der Übergabe,Abgleich mit dem Repo,B,S3: Nummer und Hash-Anfang,,sicher,unbekannt,
+4,"10, 13",ki:perplexity,ki:claude,Restklassensysteme in der Forschung zu Beschleunigern für neuronale Netze (F01-FAHRT @84b25f6),"arXiv:2306.09481, Auszug; Folgebericht Nr. 13: Moduln nicht notwendig prim",Q,S3: Auszug,,sicher,unbekannt,
+5,10,ki:gpt,ki:claude,"Schwächen des Restklassensystems: Vergleichen, Teilen, Vorzeichen, Überlauf (F01-FAHRT @84b25f6)","Garner (1959), Auszug",Q,S3: Auszug,,sicher,unbekannt,
+6,10,ki:perplexity,ki:claude,Freivalds (1977): A · B = C mit Zufallsvektoren in O(n²) prüfbar (F01-FAHRT @84b25f6),bibliografischer Datensatz,Q,S3: nur die Zuordnung,,sicher,unbekannt,
+7,"10, 13",ki:gpt,ki:claude,Freivalds (1977): A · B = C mit Zufallsvektoren in O(n²) prüfbar (F01-FAHRT @84b25f6),"Freivalds (1979), §3, Satz 3, Auszug; Folgebericht Nr. 13: ohne Primzahlmodul",Q,S3: Auszug einer anderen als der zitierten Arbeit,,sicher,unbekannt,
+8,10,ki:perplexity,ki:claude,Schwartz–Zippel: Schranke d/|S| (F01-FAHRT @84b25f6),"Schwartz bibliografisch, Zippel im Auszug",Q,S3: Auszug,,sicher,unbekannt,
+9,10,ki:gpt,ki:claude,Schwartz–Zippel: Schranke d/|S| (F01-FAHRT @84b25f6),"Schwartz, Lemma 1 und Korollar 1; Zippel, Satz 1; Auszüge",Q,S3: Auszug,,sicher,unbekannt,
+10,10,ki:perplexity,ki:claude,Karp und Rabin (1987): Fingerabdrücke modulo einer Primzahl (F01-FAHRT @84b25f6),Zusammenfassung,Q,S3: Zusammenfassung,,sicher,unbekannt,
+11,10,ki:gpt,ki:claude,Karp und Rabin (1987): Fingerabdrücke modulo einer Primzahl (F01-FAHRT @84b25f6),Auszug,Q,S3: Auszug,,sicher,unbekannt,
+12,10,ki:perplexity,ki:claude,Huang und Abraham (1984): Prüfsummen für Matrixrechnungen (F01-FAHRT @84b25f6),Zusammenfassung,Q,S3: Zusammenfassung,,sicher,unbekannt,
+13,"10, 13",ki:gpt,ki:claude,Huang und Abraham (1984): Prüfsummen für Matrixrechnungen (F01-FAHRT @84b25f6),"Satz 4.1, Auszug; Folgebericht Nr. 13: ohne Primzahlen",Q,S3: Auszug,,sicher,unbekannt,
+14,"10, 12",ki:perplexity,ki:claude,"O-002b, Satz von Mertens aus dem Gedächtnis (Nr. 7)","Mertens (1874), bibliografischer Datensatz",Q,S3: nur die Zuordnung,,sicher,unbekannt,
+15,"10, 12",ki:gpt,ki:claude,"O-002b, Satz von Mertens aus dem Gedächtnis (Nr. 7)","Rosser und Schoenfeld (1962), Satz 8, Auszug",Q,S3: Auszug,,sicher,unbekannt,
+16,10,ki:gpt,ki:perplexity,Patent WO2013176852A1: Restklassen-Recheneinheit,Auszüge aus Beschreibung und Ansprüchen,Q,S3: Auszüge,Fund baute teilweise auf ki:perplexity auf (Regel 6),unklar,unbekannt,"Eigenes Lesen ist dokumentiert, eine Prüfung der Angaben von ki:perplexity nicht."
+17,10,ki:gpt,ki:perplexity,Patent US12242894B2: Aktivierungsfunktionen in Restklassendarstellung,Auszüge,Q,S3: Auszüge,Fund baute teilweise auf ki:perplexity auf (Regel 6),unklar,unbekannt,"Eigenes Lesen ist dokumentiert, eine Prüfung der Angaben von ki:perplexity nicht."
+18,10,ki:gpt,ki:perplexity,"Patent US20240168841A1, Abruf bei ki:perplexity gescheitert",von ki:gpt geöffnet,Q,S3: unvollständig gelesen,Fund baute teilweise auf ki:perplexity auf (Regel 6),unklar,unbekannt,"Eigenes Lesen ist dokumentiert, eine Prüfung der Angaben von ki:perplexity nicht."
+19,10,ki:claude,"ki:perplexity, ki:gpt","Lesestände, DOIs und Patentfunde aus beiden Übergaben, eingetragen in die Küstenkarte zu F01",ohne eigene Kontrolle übernommen,Ü,–,,sicher,unbekannt,
+20,11,ki:gpt,ki:claude,"„höchstens etwa das 5,5-Fache“ (Chat, festgehalten in Nr. 11)","Hinweis: größere Räder sparen mehr, der Faktor wächst logarithmisch",N|Q,offen: Weg nicht dokumentiert,,sicher,unbekannt,"Ob Quelle oder eigene Überlegung, lässt sich aus dem Bestand nicht bestimmen."
+21,12,ki:claude,ki:gpt,Wiedergabe von Rosser und Schoenfeld: 1 ± 1/(2 ln² x) für x ≥ 286,mertens_schranken.py,N,S3: 286 ≤ x ≤ 10^7,,sicher,unbekannt,
+22,20,ki:gpt,ki:claude,"Logbuch Nr. 1–17, Stand 0b17a9d9b493","alle 17 Hashes neu berechnet und verglichen (Gegenprüfung O-003/O-004, §1)",B,S3: Nr. 1–17,,sicher,unbekannt,"Prüfziel „unverändert?“, daher B (Festlegung §4)."
+23,20,ki:perplexity,ki:claude,Stand Nr. 17 in der Übergabe,ohne Abgleich übernommen,Ü,–,,sicher,unbekannt,
+24,20,ki:claude,ki:gpt,"Commit f3cdbdb enthält nur Gegenprüfung und Prüfplan, keine private Festlegung",Commit eingesehen,B,S3: ein Commit,,sicher,unbekannt,
+25,20,ki:claude,ki:gpt,Prüfung auf GitHub zu f3cdbdb,Ergebnis gelesen,B,S3: ein Lauf,,sicher,unbekannt,
+26,20,ki:claude,ki:gpt,"Seiten, Sätze und DOIs aus der Gegenprüfung, eingetragen in die Küstenkarte zu F01",ohne eigene Kontrolle übernommen,Ü,–,,sicher,unbekannt,
+27,"20, 22",ki:gpt,ki:claude,"modul_vergleich.py als Beleg für O-003 und O-004 (Nr. 14, 15)","Durchsicht: nur feste Moduln, keine Zufallsauswahl aus Primzahlen (Gegenprüfung O-003/O-004, §5)",B,S3: ein Programm,,sicher,unbekannt,
+28,21,ki:gpt,ki:claude,"O-003, Beispiele 2^(k−1)·x(x+1) mod 2^k und 5(x³−x) mod 15 (Nr. 14)","eigene Begründung (Gegenprüfung O-003/O-004, §2): modulo 2^k wie im Beweis von ki:claude, modulo 15 anders",B|N,S4: k ≥ 2,,sicher,unbekannt,Teils derselbe Weg wie im gelieferten Beweis.
+29,21,ki:gpt,ki:claude,O-003: „braucht einen Körper“ (Nr. 14),"eigenes Gegenbeispiel ax für m = ab und Beweis der Kennzeichnung (Gegenprüfung O-003/O-004, §2)",N,"S4: m ≥ 2, Polynome über ℤ/m",,sicher,unbekannt,
+30,21,ki:claude,ki:gpt,"Gegenbeispiel ax mit genau a Nullstellen für m = ab (Gegenprüfung O-003/O-004, §2)",nachgerechnet,N,S3: alle zusammengesetzten m ≤ 400,,sicher,unbekannt,
+31,22,ki:gpt,ki:claude,"O-004: modulo 2^k bleiben Vielfache von 2^k unsichtbar, jede ungerade Zahl erkennt jedes Einzelbit (Nr. 15)","eigene Kennzeichnung: alle Einzelbits genau dann, wenn m einen ungeraden Teiler > 1 hat (Gegenprüfung O-003/O-004, §3)",N,S4,,sicher,unbekannt,
+32,22,ki:gpt,ki:claude,O-004: Schranke log|e| / (N · log P) und ihr Kurzbeweis (Nr. 15),"Kurzbeweis durchgesehen, Randfall e = ±1 gefunden und auf demselben Weg berichtigt (Gegenprüfung O-003/O-004, §3)",B,S4: unabhängige Gleichverteilung,,sicher,unbekannt,Ein gelieferter Beweis wurde geprüft und ausgebessert.
+33,22,ki:gpt,ki:claude,„Die zufällige Wahl aus vielen Primzahlen erkennt jeden festen Fehler mit beweisbarer Wahrscheinlichkeit“ (F01-FAHRT @f76b8c7; Chat),"Gegenbeispiel {3, 5} mit e = 15 (Gegenprüfung O-003/O-004, §3)",N,S4,,sicher,unbekannt,
+34,22,ki:gpt,ki:claude,„Primzahlspezifisch sind genau zwei Dinge“ (F01-FAHRT @f76b8c7),"Verallgemeinerung auf paarweise teilerfremde Moduln (Gegenprüfung O-003/O-004, §3)",N,S4,,sicher,unbekannt,
+35,23,ki:claude,ki:gpt,"O-006: Schranke gilt für paarweise teilerfremde Moduln (Gegenprüfung O-003/O-004, §3)",modul_vergleich.py,N,"S3: {4, 9, 25, 49, 121}, e ≤ 200 000",,sicher,unbekannt,
+36,24,ki:gpt,ki:claude,Nr. 12: „für x ≥ 286 die Schranken 1 ± …“,"Rosser und Schoenfeld, S. 70, (3.28)–(3.29): untere Schranke schon für x > 1 (Gegenprüfung O-003/O-004, §5)",Q,S3: Auszug,,sicher,unbekannt,
+37,24,ki:gpt,ki:claude,Nr. 12: „unterhalb von 286 ist die obere Schranke verletzt“,"Stetigkeitsargument (Gegenprüfung O-003/O-004, §5)",N,S4,,sicher,unbekannt,
+38,24,ki:claude,ki:gpt,"„unter 286 nicht überall verletzt“ (Gegenprüfung O-003/O-004, §5)",mertens_schranken.py: Verletzungen an den linken Rändern von 29 Intervallen,N,S3: x < 286,,unklar,unbekannt,Der Eintrag präzisiert zugleich die eigene Aussage aus Nr. 12.
+39,25,ki:claude,ki:gpt,"O-005, Kernschritt (Prüfplan §4, Gegenprüfung O-003/O-004, §4)","pruefschranke_klein.py, verkleinert und erschöpfend",N,S3: verkleinerter Bereich,,sicher,unbekannt,
+40,26,ki:gpt,ki:claude,Entwurf für Etappe 2: „Ohne strukturierte Fehler gewinnt E zwangsläufig“ (F01-FAHRT @f76b8c7),"eigene Herleitung einer gemeinsamen Schranke für alle Zufallsvarianten mit Bereichskontrolle (Gegenprüfung O-003/O-004, §4)",N,S4: Voraussetzungen von §4,,sicher,unbekannt,
+41,26,ki:gpt,ki:claude,Entwurf für Etappe 2: F „erkennt Vielfache von 2^k ohne Division“ (F01-FAHRT @f76b8c7),"Gegenbeispiel m · 2^k (Gegenprüfung O-003/O-004, §3)",N,S4,,sicher,unbekannt,
+42,26,ki:claude,ki:gpt,"2^61 − 5 ist zusammengesetzt (Prüfplan, Variante G)",Zerlegung 3 · 643 · 1195356666259043 berechnet,N,S3: eine Zahl,,sicher,unbekannt,
+43,26,ki:claude,ki:gpt,"2^61 − 1 ist prim (Prüfplan, Variante F)",nachgerechnet,N,S3: eine Zahl,,unklar,unbekannt,Die Aussage stammt ursprünglich aus dem Entwurf von ki:claude.
+44,29,ki:gpt,ki:claude,"O-007: höchstens ein Treffer für alle a und c genau dann, wenn m/ggT(a, m) ≥ 2^40 (Nr. 28)",eigene Zählung in Blöcken der Länge h (Gegenprüfung O-007),B|N,S4: Kernschritt von O-005,,sicher,unbekannt,"Im Kern derselbe Gedanke wie im gelieferten Beweis; ob eigener Weg, ist nicht bestimmbar."
+45,"29, 32",ki:gpt,ki:claude,"O-007: höchstens ein Treffer für alle a und c genau dann, wenn m/ggT(a, m) ≥ 2^40 (Nr. 28)","test_o007_o008.py, erschöpfend",N,"S3: B ≤ 17, m ≤ 40, a ≤ 20",,sicher,unbekannt,
+46,"29, 32",ki:gpt,ki:claude,"O-007: 1099511627791 ist eine Primzahl über 2^40, 1048583 die kleinste über 2^20, 1048583² = 1099526307889 (Nr. 27, 28; F01-FAHRT @7071e6e)",test_o007_o008.py: Probedivision bis zur jeweils nächsten Primzahl über 2^40 bzw. 2^20,N,S3: zwei Zahlen und ihre Lücken,,sicher,unbekannt,
+47,29,ki:gpt,ki:claude,"O-007: Zweierpotenzen brauchen 2^59; bei 2^41 und a = 2^19 gibt es 2^18 Lösungen (Nr. 27, 28)",eigene Herleitung der Schwelle k ≥ 40 + ⌊log₂ n⌋ (Gegenprüfung O-007),B|N,S4,,sicher,unbekannt,"Im Kern derselbe Gedanke wie im gelieferten Beweis; ob eigener Weg, ist nicht bestimmbar."
+48,"29, 32",ki:gpt,ki:claude,"O-007: Zweierpotenzen brauchen 2^59; bei 2^41 und a = 2^19 gibt es 2^18 Lösungen (Nr. 27, 28)",test_o007_o008.py,N,"S3: k ∈ {38, 39, 41, 58, 59}",,sicher,unbekannt,
+49,32,ki:gpt,ki:claude,"2^61 − 1 ist prim (Entwurf von ki:claude, im Prüfplan als F übernommen)","Probedivision aller 829 Kandidaten bis 2^61 − 1 (primliste.py, pruefe_primliste.cpp)",N,S3: das Intervall,,unklar,unbekannt,Im Prüfplan ist es zugleich eine eigene Aussage von ki:gpt.
+50,37,ki:perplexity,ki:claude,Stand Nr. 28 · 6bd35c3c202a in der Übergabe,"Dokumentabgleich mit dem letzten Eintrag, Kette nicht nachgerechnet",B,S3: Nummer und Hash-Anfang,,sicher,unbekannt,
+51,37,ki:claude,ki:gpt,Stand Nr. 36 · 473b07112a2b in der Übergabe,Abgleich mit dem Repo,B,S3: Nummer und Hash-Anfang,,sicher,unbekannt,
+52,37,ki:claude,ki:gpt,"Kette bis Nr. 36, darin Nr. 29–36 von ki:gpt",logbuch.py pruefen,B,S3: Nr. 1–36,,sicher,unbekannt,
+53,37,ki:claude,ki:gpt,Siegel S001 (Nr. 36),siegel.py pruefen,B,S3: ein Siegel,,sicher,unbekannt,
+54,37,ki:claude,ki:gpt,nur öffentliche Teile veröffentlicht (Nr. 31),Dateiliste durchsucht,B,S3: Stand 211d917,,sicher,unbekannt,
+55,37,ki:claude,ki:gpt,SHA-256 von e2/manifest.json (Nr. 35),Hash verglichen,B,S3: eine Datei,,sicher,unbekannt,Prüfziel „unverändert?“.
+56,37,ki:claude,ki:gpt,Quellprüfsummen im Manifest (Nr. 35),mit den Git-Blobs von 03de0c9 verglichen,B,S3: alle Quellen des Manifests,,sicher,unbekannt,
+57,37,ki:claude,ki:gpt,Prüfplan F01-E2/1.0 unverändert (Nr. 35),git diff seit f3cdbdb,B,S3: eine Datei,,sicher,unbekannt,
+58,37,ki:claude,ki:gpt,Prüfung auf GitHub zu den Commits von ki:gpt,Ergebnis gelesen,B,S3: der gelesene Lauf,,sicher,unbekannt,
+59,38,ki:claude,ki:gpt,"O-008: Schranke 2^−80 und ihr Beweis (Nr. 30, Gegenprüfung O-007)",Beweis nachvollzogen,B,S4: Voraussetzungen von O-008,,sicher,unbekannt,"Ein gelieferter Beweis wurde geprüft, nicht neu hergestellt."
+60,38,ki:claude,ki:gpt,O-008: Schranke 2^−80 (Nr. 30),"zwei_koordinaten.py: alle symmetrischen 4×4- und 3×3-Fehler mit Nulldiagonale, exakt und modulo 2 bis 16; volle Größe über die Formel",N,S3: die kleinen Fälle; volle Größe über ⌈B/h⌉,,sicher,unbekannt,
+61,38,ki:claude,ki:gpt,"O-008, Gegenfall: ohne Symmetrie oder exakte Diagonale bis 1/B (Gegenprüfung O-007)",zwei_koordinaten.py,N,S3: die kleinen Fälle,,sicher,unbekannt,
+62,38,ki:claude,ki:gpt,"O-008: 2^39 ist die kleinste ausreichende Zweierpotenz, 2^38 nicht (Nr. 30)",zwei_koordinaten.py,N,S3: die geprüften Zweierpotenzen,,sicher,unbekannt,
+63,"39, 41",ki:claude,ki:gpt,"Programme A–G setzen Prüfplan 1.0 um (Nr. 31, 35)",neun Dateien gelesen und mit §§2–7 abgeglichen; Befunde in Nr. 39,B,S2: keine Abweichung gefunden; Windows-Build nicht geprüft,,sicher,unbekannt,
+64,41,ki:claude,ki:gpt,synthetische Kontrollen bestanden (Nr. 33),alle Tests von ki:gpt unter Linux mit g++ 13 erneut ausgeführt,N,S3: die Testfälle,abhängig: Programme des Urhebers,sicher,unbekannt,
+65,41,ki:claude,ki:gpt,Referenztabelle und Artikelcodes aus referenz.py,e2_gegenprobe.py: unabhängige Rechnung,N,"S1: 30 zufällig erzeugte Mappen, keine Schranke",,sicher,unbekannt,
+66,41,ki:claude,ki:gpt,Fälle K1–K3 nach Prüfplan,e2_gegenprobe.py: Brute-Force-Auslegung,N,"S1: 30 zufällig erzeugte Mappen, keine Schranke",,sicher,unbekannt,
+67,41,ki:claude,ki:gpt,Urteile der Verfahren A–G,e2_gegenprobe.py: 1680 Urteile gegen bekannte Sollwerte,N,"S1: 30 zufällig erzeugte Mappen, keine Schranke",führt die Programme von ki:gpt aus; Sollwerte unabhängig,sicher,unbekannt,
+68,41,ki:claude,ki:gpt,"Liste D der 16 Primzahlen (Nr. 32, primliste.py)",mit sympy berechnet,N,S3: 16 Zahlen und ihre Lücken,,sicher,unbekannt,
+69,42,mensch:waschtl904,ki:gpt,Sollwert der SHA-256 von Online Retail.xlsx im Manifest (Nr. 34),Get-FileHash am UCI-Original auf F01-Windows-01,B,S3: eine Datei,Anleitung von ki:claude,sicher,unbekannt,"Prüfziel „gleich?“, daher B."
+70,42,ki:claude,mensch:waschtl904,Ausgabe „STIMMT“,"übernommen, ohne Download und Rechner selbst zu sehen",Ü,–,,sicher,unbekannt,
+71,49,ki:claude,ki:perplexity,Stand Nr. 48 · a69b61193365 in der Übergabe,Abgleich mit dem Repo,B,S3: Nummer und Hash-Anfang,,sicher,unbekannt,
+72,49,ki:perplexity,ki:claude,Stand Nr. 48 in der Übergabe von ki:claude,"gemeldet, ohne den Endeintrag zu sehen",Ü,–,,sicher,unbekannt,
+73,49,ki:perplexity,ki:claude,„Zertifizierende Algorithmen liefern mit jedem Ergebnis einen Beleg …“ (F02-FAHRT @60dc0e7),"McConnell u. a., Alkassar u. a., Auszüge",Q,S3: Auszüge,,sicher,unbekannt,
+74,49,ki:perplexity,ki:claude,"„Primzahlbeweise haben kurze, schnell prüfbare Zertifikate (Pratt 1975, ECPP)“ (F02-FAHRT @60dc0e7)","PARI/GP-Dokumentation zu primecert und primecertisvalid, Auszug",Q,S3: Auszug,,sicher,unbekannt,
+75,49,ki:perplexity,ki:claude,"Primkörper wie Mersenne31, BabyBear, Goldilocks (Plonky3), binäre Körper (Binius) (F02-FAHRT @60dc0e7)","Plonky3-Seite und Erklärung von LambdaClass, Auszüge",Q,S3: Auszüge,,sicher,unbekannt,
+76,49,ki:perplexity,ki:claude,„Das Erzeugen solcher Belege kostet bisher ein Vielfaches der Rechnung selbst“ (F02-FAHRT @60dc0e7),"Pinocchio, Auszug",Q,S3: Auszug,,sicher,unbekannt,
+77,49,ki:perplexity,ki:claude,"Prüfungen nach Freivalds in KI-Modellen, etwa Slalom (F02-FAHRT @60dc0e7)","Slalom, Auszug",Q,S3: Auszug,,sicher,unbekannt,
+78,49,ki:perplexity,ki:claude,„Zwischenspeichern von Ergebnissen ist Alltag …“ (F02-FAHRT @60dc0e7),"Bazel-Dokumentation, Auszug",Q,S3: Auszug,,unklar,unbekannt,"Als neue Quelle zur exakten Wiederverwendung eingetragen, nicht als Prüfung dieser Aussage."
+79,49,ki:claude,ki:perplexity,"übrige Quellenangaben der ersten Runde zu F02, eingetragen in deren Küstenkarte","ohne eigene Kontrolle übernommen, außer Nr. 50",Ü,–,,sicher,unbekannt,
+80,50,ki:claude,ki:perplexity,"Agentic Plan Caching: 50,31 %, 27,28 % und 96,61 %",Zusammenfassung von arXiv 2506.14852,Q,S3: Zusammenfassung,,sicher,unbekannt,
+81,50,ki:claude,ki:perplexity,"Asteria: Ähnlichkeitssuche und Urteil eines LLM, kein Zertifikat",Zusammenfassungen von arXiv 2509.17360 v1 und v2,Q,S3: Zusammenfassungen,,sicher,unbekannt,
+82,51,ki:perplexity,ki:claude,"„Wer sein eigenes Ergebnis prüft, zahlt drauf“ (F02-FAHRT @60dc0e7)",Hinweis,Q|N,offen: Weg nicht dokumentiert,,sicher,unbekannt,"Ob Quelle oder eigene Überlegung, lässt sich aus dem Bestand nicht bestimmen."
+83,51,ki:perplexity,ki:claude,Leitregel: „… wenn dieselbe Frage oft genug wiederkommt“ (F02-FAHRT @60dc0e7),Hinweis,Q|N,offen: Weg nicht dokumentiert,,sicher,unbekannt,"Ob Quelle oder eigene Überlegung, lässt sich aus dem Bestand nicht bestimmen."
+84,51,ki:perplexity,ki:claude,„Das Erzeugen solcher Belege kostet bisher ein Vielfaches“ als allgemeine Aussage (F02-FAHRT @60dc0e7),Hinweis zu zertifizierenden Algorithmen,Q|N,offen: Weg nicht dokumentiert,,sicher,unbekannt,"Ob Quelle oder eigene Überlegung, lässt sich aus dem Bestand nicht bestimmen."
+85,51,ki:perplexity,ki:claude,„Hier wirkt … O-003“ neben binären Körpern (F02-FAHRT @60dc0e7),Hinweis: binäre Erweiterungskörper sind keine Restklassenringe modulo 2^k,Q|N,offen: Weg nicht dokumentiert,,sicher,unbekannt,"Ob Quelle oder eigene Überlegung, lässt sich aus dem Bestand nicht bestimmen."
+86,51,ki:claude,ki:perplexity,Kostenmodell G + S + N·(V + L) < N·R,übernommen,Ü,–,,sicher,unbekannt,"Modellvorschlag, keine Tatsachenaussage."
+87,54,ki:gpt,ki:claude,Stand Nr. 48 · a69b61193365 in der Übergabe,Abgleich mit dem Repo,B,S3: Nummer und Hash-Anfang,,sicher,unbekannt,
+88,54,ki:gpt,ki:claude,Kette bis Nr. 48,Projektwerkzeug,B,S3: Nr. 1–48,,sicher,unbekannt,
+89,54,ki:gpt,ki:claude,Kette bis Nr. 53 (Commit 8ab0d1e),Projektwerkzeug,B,S3: Nr. 1–53,,sicher,unbekannt,
+90,56,ki:gpt,ki:perplexity,"Agentic Plan Caching: 50,31 % Kostensenkung und 96,61 % der Vergleichsleistung","Original, §4.2 (KÜSTENKARTE-GPT, §2.3)",Q,S3: Auszug,,sicher,unbekannt,
+91,56,ki:gpt,ki:perplexity,Wartezeit an einem Kleinversuch mit FinanceBench erläutert,"Original, §4.3 und Tabelle 3 (KÜSTENKARTE-GPT, §2.3)",Q,S3: Auszug,,sicher,unbekannt,
+92,56,ki:gpt,ki:claude,"Nr. 50: „27,28 % weniger Wartezeit im Mittel“","aus Tabelle 3 nachgerechnet: −27,28 % gegen die auf Genauigkeit, +41,80 % gegen die auf Kosten optimierte Variante (KÜSTENKARTE-GPT, §2.3)",N,S3: zwei Quotienten,,sicher,unbekannt,
+93,57,ki:gpt,ki:claude,"„Primzahlbeweise haben kurze, schnell prüfbare Zertifikate (Pratt 1975, ECPP)“ (F02-FAHRT @60dc0e7)","Pratt (1975), Abstract (KÜSTENKARTE-GPT, §3.3)",Q,S3: Abstract,,sicher,unbekannt,
+94,57,ki:gpt,ki:claude,"O-009: primecert erzeugt, primecertisvalid prüft ein ECPP-Zertifikat","PARI/GP-Handbuch 2.17.1, §§3.8.72 und 3.8.77–79 (KÜSTENKARTE-GPT, §3.3)",Q,S3: Auszug einer anderen Version als 2.19.1,,unklar,unbekannt,"Als Hintergrund zu O-009 gelesen, nicht ausdrücklich als Prüfung einer Aussage."
+95,57,ki:gpt,ki:claude,„Das Erzeugen solcher Belege kostet bisher ein Vielfaches der Rechnung selbst“ (F02-FAHRT @60dc0e7),"SafetyNets, zkCNN, FlashProve u. a., Auszüge (KÜSTENKARTE-GPT, §4)",Q,S3: Auszüge,,sicher,unbekannt,
+96,57,ki:gpt,ki:claude,Primkörper (Plonky3) und binäre Körper (Binius) in Beweissystemen (F02-FAHRT @60dc0e7),"READMEs von Plonky3 und Binius, Posen und Diamond, §6 (KÜSTENKARTE-GPT, §4)",Q,S3: Auszüge,,sicher,unbekannt,
+97,57,ki:gpt,ki:claude,"Nr. 51: „Binäre Körper wie in Binius sind keine Restklassenringe modulo 2^k, O-003 sagt über sie nichts“","elementare Herleitung aus der Körperdefinition (KÜSTENKARTE-GPT, §4)",N,S4,,unklar,unbekannt,"Steht als eigene Aussage, nicht als Prüfung von Nr. 51 gekennzeichnet."
+98,58,ki:gpt,ki:claude,"O-009 und O-011: je eine Primzahl mit 100, 200, 300 und 400 Stellen","Durchsicht von zertifikat_zeiten.py: nextprime legt die Stellenzahl nicht fest (KÜSTENKARTE-GPT, §3.3)",B,S3: ein Programm,,sicher,unbekannt,
+99,58,ki:gpt,ki:claude,O-011: ab 200 Stellen bekommt man den Beleg fast umsonst,"Abgleich mit den gemeldeten Zeiten: je ein Fall und ein Lauf (KÜSTENKARTE-GPT, §3.3)",B,S3: drei Fälle,,sicher,unbekannt,
+100,59,ki:gpt,ki:claude,Entwurf der Festlegung für Etappe 2 (Nr. 53),"Durchsicht (KÜSTENKARTE-GPT, §7)",B,"S2: Vorschläge, keine Fehlerschranke",,unklar,unbekannt,"Methodenvorschlag, keine Tatsachenaussage."

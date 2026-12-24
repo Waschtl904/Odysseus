@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Fahrt F02 – Erkundung zu O-009: Primzahlbeweis erzeugen, prüfen oder schnell testen?
 
-Misst für je eine zufällige Primzahl mit 100, 200, 300 und 400 Stellen in PARI/GP:
+Nimmt je eine Primzahl nextprime(random(10^d)) mit d = 100, 200, 300 und 400 in PARI/GP.
+Das legt die Stellenzahl nicht genau fest; ausgegeben wird die tatsächliche, mit setrand(20261224)
+in PARI/GP 2.19.1 sind es 100, 199, 300 und 400 Stellen (Logbuch Nr. 58, 62). Das Skript misst:
 - den Schnelltest ispseudoprime (BPSW, für den kein Gegenbeispiel bekannt ist),
 - einen Beweis ohne Zertifikat mit isprime (O-011),
 - das Erzeugen eines ECPP-Zertifikats mit primecert,
@@ -54,7 +56,7 @@ def main() -> int:
         assert miller_rabin(2 ** 61 - 1)
     print(f"PARI {pari.version()}; 64-Bit-Zahl 2^61 − 1, Miller-Rabin in Python: "
           f"{(time.perf_counter() - start) / 10000 * 1e3:.2f} ms")
-    print(f"{'Stellen':>7} {'Schnelltest':>12} {'Beweis prüfen':>14} {'Beweis erzeugen':>16} "
+    print(f"{'Stellen':>7} {'davon':>5} {'Schnelltest':>12} {'Beweis prüfen':>14} {'Beweis erzeugen':>16} "
           f"{'nur Beweis':>11} {'Erzeugen/Prüfen':>16} {'Prüfen/Schnelltest':>19}")
     for stellen in (100, 200, 300, 400):
         pari(f"p = nextprime(random(10^{stellen}))")
@@ -65,7 +67,8 @@ def main() -> int:
         if not gueltig:
             print("Zertifikat ungültig")
             return 1
-        print(f"{stellen:>7} {t_schnell * 1e3:>9.2f} ms {t_pruefen * 1e3:>11.1f} ms "
+        echt = len(str(pari("p")))
+        print(f"{stellen:>7} {echt:>5} {t_schnell * 1e3:>9.2f} ms {t_pruefen * 1e3:>11.1f} ms "
               f"{t_erzeugen * 1e3:>13.0f} ms {t_beweis * 1e3:>8.0f} ms "
               f"{t_erzeugen / t_pruefen:>15.0f}× {t_pruefen / t_schnell:>18.0f}×")
     return 0
