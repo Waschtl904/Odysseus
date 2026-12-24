@@ -1,0 +1,156 @@
+{
+  "D": [
+    2305843009213693921,
+    2305843009213693907,
+    2305843009213693723,
+    2305843009213693693,
+    2305843009213693669,
+    2305843009213693613,
+    2305843009213693561,
+    2305843009213693549,
+    2305843009213693487,
+    2305843009213693421,
+    2305843009213693373,
+    2305843009213693277,
+    2305843009213693193,
+    2305843009213693153,
+    2305843009213693133,
+    2305843009213693123
+  ],
+  "E": 18446744073709551616,
+  "F": 2305843009213693951,
+  "G": 2305843009213693947,
+  "ablauf": {
+    "diagnose": 21,
+    "funktion": 56,
+    "haupt": 98,
+    "komponente": 1,
+    "log": "roh.jsonl",
+    "regel": "§§5–7 des Prüfplans. 14 gepaarte K0-Blöcke. Median der blockweisen Einsparung mindestens 1/10 und mindestens 11 strikte Siege. Keine Ersatzläufe. Energie GRENZE."
+  },
+  "agent": "ki:gpt",
+  "build": {
+    "sha256": {
+      "auswertung.py": "f0538dad09fbe2d6fe6f9c1fff033b2891aac659538130fa03606c09a0cac2d0",
+      "build.py": "6af0f6a879cc1423bf8105c1cc76bcfd93aa1a42d34e31191a997ed3d8e7a135",
+      "kern.cpp": "b9745797d32a128bcfbacecc7d9463e9fba17b1b166ef318c901ebf0dc43e144",
+      "kern.dll": "a04bfe4a34c9d118331dd13fb0294a6be194a76919a1f952bb53ccd49230c9bf",
+      "lauf.py": "71f52c2fcc032c1d4ffc5b4a86632b969b2fa887fdbd3c7567755a04e29b1cd4",
+      "leser.py": "b7bd8bbfcf6d676c59896bd1bb0ba3f68dbd917f8b7f5cd2b0ba342a1d9b1a4a",
+      "primliste.py": "a8cb2f1ddaf96d9eef756e357aeca39e809257014c92a142f56278fb3a119ba3",
+      "pruefe_primliste.cpp": "8a1bba8b038e81020542708c432e7a3d6ffcd4bcb6685113784a4248b93e3160",
+      "pruefer.py": "3f2acef6878cdcaf7ccc90525870aac5ab909ea4250a839f0ea643ad294a95aa",
+      "referenz.py": "bba201eed00ff215cb3b51c7422a095d11e94fc25ce0dc09f84336b83516381a"
+    },
+    "system": {
+      "cpu": "Intel(R) Core(TM) i5-6300U CPU @ 2.40GHz",
+      "expat": "expat_2.7.1",
+      "extern": "keine Python-Drittpakete",
+      "logische_prozessoren": 4,
+      "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+      "python_dll_sha256": "41ec4fc4e5bc8b207258590238f7f050b13fdfee84c4a7b1ecff6e945d031a10",
+      "python_exe_sha256": "d932e5e2f324d57f392e8fd063dcf6d0185be8a664c57c6d24e7762ed02c28ca",
+      "sqlite": "3.50.4",
+      "windows": {
+        "CurrentBuild": "22631",
+        "DisplayVersion": "23H2",
+        "EditionID": "Professional",
+        "UBR": 6199
+      },
+      "zlib": "1.3.1"
+    },
+    "werkzeuge": {
+      "compiler": "g++ (Rev8, Built by MSYS2 project) 15.2.0",
+      "compiler_sha256": "51911fb398529fa19769da935279c1a8a56f1c3508b2df295624aaa3dae34aa5",
+      "dll_flags": [
+        "-shared",
+        "-Wl,--image-base,0x68a00000"
+      ],
+      "flags": [
+        "-std=c++17",
+        "-O3",
+        "-march=native",
+        "-DNDEBUG",
+        "-static",
+        "-Wl,--no-insert-timestamp",
+        "-frandom-seed=OdysseusF01",
+        "-s"
+      ],
+      "linker": "GNU ld (GNU Binutils) 2.45",
+      "linker_sha256": "8f68b5189a1a66058be0fb0c773e0b33bcc0cc7c9f02607c5fe817879212848a",
+      "ziel": "x86_64-w64-mingw32"
+    }
+  },
+  "build_befehl": "python -B -S build.py",
+  "daten": {
+    "abgleich": "Sollwert aus Metadaten eines Spiegels. Originalbytes bei Festlegung nicht lokal geprüft. Lauf nur bei bitgleicher SHA-256 der unveränderten UCI-XLSX. Abweichung vor dem Einlesen ergibt GRENZE.",
+    "datei": "Online Retail.xlsx",
+    "doi": "https://doi.org/10.24432/C5BW33",
+    "hash_quelle": "https://huggingface.co/datasets/michaelmallari/online-retail/blob/df92e7a24d32f37b0f9ff7959d438672c18c636c/online-retail.xlsx",
+    "quelle": "D. Chen, Online Retail (2015), UCI 352, CC BY 4.0",
+    "xlsx_sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d"
+  },
+  "datum": "2026-12-24",
+  "fahrt": "F01",
+  "kern": "Ein Rechenthread. Windows-Affinitätsmaske 1 in Prozessgruppe 0, logischer Prozessor 0. Kindprozesse erben die Bindung. Keine Exklusivreservierung des physischen Kerns.",
+  "komponenten": {
+    "auswertung": [
+      "auswertung.py"
+    ],
+    "lauf": [
+      "lauf.py",
+      "build.py",
+      "primliste.py"
+    ],
+    "pruefer": [
+      "pruefer.py",
+      "leser.py",
+      "primliste.py",
+      "kern.cpp",
+      "kern.dll"
+    ],
+    "referenz": [
+      "referenz.py"
+    ]
+  },
+  "marken": "E0 · NEU-HIER · P0",
+  "plan_sha256": "aa381fb36b7f6ce6ad82945dbae0644b02e01e138b62bd809cbc551cc7839f77",
+  "primpruefung": {
+    "anzahl": 829,
+    "befehl": "python -B -S primliste.py | .\\pruefe_primliste.exe",
+    "ergebnis": "Exit 0. Die 17 Primzahlen in absteigender Folge sind F und danach D[0] bis D[15]. F ist vom Auswahlbereich D ausgeschlossen.",
+    "intervall_inklusive": [
+      2305843009213693123,
+      2305843009213693951
+    ],
+    "marken": "E2 · NEU-HIER · P0 · unter Beschränkung auf das angegebene Intervall",
+    "methode": "Suche mit zwölf Basen in Python. Davon unabhängig alle Kandidaten mit C++ durch Probedivision bis einschließlich Quadratwurzel geprüft. Außer 2, 3 und 5 genügen alle zu 30 teilerfremden Teiler."
+  },
+  "programm_commit": "03de0c932696be304072b1dab3e9bf4cffa58a21",
+  "rechner": "F01-Windows-01, lokaler Windows-11-Rechner des Mentors. CPU und Systemstand unter build.system.",
+  "siegel": "S001",
+  "stand": "Git-Blobs, LF, UTF-8. Quell- und Binärhashes unter build.sha256.",
+  "status": "Festlegung vor der Messung. Keine Messfreigabe.",
+  "uhr": {
+    "cpu": "GetProcessTimes, Kernel + Benutzer, Einheiten von 100 ns, Ausgabe ns",
+    "energie": {
+      "abtastrate": null,
+      "aufloesung": null,
+      "domaene": null,
+      "geraet": null,
+      "grund": "Kein geeigneter Zähler registriert. Keine Schätzung aus Laufzeit.",
+      "status": "GRENZE",
+      "ueberlauf": null
+    },
+    "speicher": "GetProcessMemoryInfo, PeakWorkingSetSize in Byte vor der Urteilsausgabe, Auswertung MiB",
+    "wandzeit": "time.perf_counter_ns (QueryPerformanceCounter), vor Popen bis einschließlich communicate, ns"
+  },
+  "varianten": "ABCDEFG",
+  "versuch": "F01-E2/1.0",
+  "zufall": {
+    "D": "Separater Aufruf für ein Byte, untere vier Bits als Index 0 bis 15",
+    "K1": "secrets.randbelow auf der Zahl zulässiger Änderungen, einmal vor Fallfixierung",
+    "vektor": "os.urandom, je Auftrag C–G frisch, 5 Bytes je Artikel, Little Endian, Windows-Systemzufall",
+    "voraussetzung": "Unabhängige Gleichverteilung als Modell. Keine Wiedergabe als neue Ziehung."
+  }
+}

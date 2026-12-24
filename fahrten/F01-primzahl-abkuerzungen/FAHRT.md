@@ -1,6 +1,6 @@
 # Fahrt F01: Primzahlstruktur → logische Abkürzungen
 
-**Stand:** begonnen am 24.12.2026 · Etappe 1 läuft · Prüfplan für Etappe 2 liegt vor, nicht festgelegt · keine eigenen neuen Ergebnisse
+**Stand:** begonnen am 24.12.2026 · Etappe 1 läuft · Etappe 2 mit S001 festgelegt · keine Messfreigabe [E0 · NEU-HIER · P0]
 
 ## Frage
 
@@ -65,7 +65,7 @@ Die erste Fassung dieses Abschnitts nannte zwei primzahlspezifische Eigenschafte
 Primzahlspezifisch ist damit:
 
 - **im Allgemeinen** nur eines: Unter den Restklassenringen ℤ/m gilt Schwartz–Zippel für alle Polynome genau dann, wenn m prim ist (O-003). Die Zufallswahl braucht nur paarweise teilerfremde Moduln (O-006), einzelne Bitfehler erkennt jeder Modul, der keine Zweierpotenz ist (O-004).
-- **in Etappe 2** nach bisherigem Stand nichts: Alle Moduln ab 2^60 sind gleich sicher (O-005). Moduln ab 2^40 reichen schon, wenn sie keine kleinen Primfaktoren haben – eine Primzahl knapp über 2^40 ebenso wie das Quadrat 1048583² der kleinsten Primzahl über 2^20 (O-007). Primzahlen sind dafür nur der einfachste Fall.
+- **in Etappe 2** nach bisherigem Stand nichts: Alle Moduln ab 2^60 erfüllen die gemeinsame Fehlerschranke (O-005, verschärft in O-008). Moduln ab 2^40 reichen schon, wenn sie keine kleinen Primfaktoren haben – eine Primzahl knapp über 2^40 ebenso wie das Quadrat 1048583² der kleinsten Primzahl über 2^20 (O-007). Primzahlen sind dafür nur der einfachste Fall.
 
 Beweise in Kürze:
 
@@ -89,7 +89,8 @@ Mit Programm geprüft: [`modul_vergleich.py`](modul_vergleich.py) für O-003, O-
 | O-004 | Ein Restvergleich modulo m übersieht einen Fehler genau dann, wenn m ihn teilt; alle einzelnen Bitfehler erkennt m genau dann, wenn m keine Zweierpotenz ist. Bei gleichverteilter Wahl aus N Primzahlen größer als P bleibt ein fester Fehler e ≠ 0 höchstens mit Wahrscheinlichkeit min(1, log\|e\| / (N · log P)) unerkannt. | [E3 · BEKANNT · P1] | Beweis oben; [`modul_vergleich.py`](modul_vergleich.py) prüft nur feste Moduln |
 | O-005 | Unter den Voraussetzungen des Prüfplans nimmt jede der Prüfungen C–G eine fest vorgelegte falsche Warenkorbtabelle höchstens mit Wahrscheinlichkeit 2^−40 an – exakt oder modulo jedes m ≥ 2^60, ob prim oder nicht. | [E3 · NEU-HIER · P1 · unter den Voraussetzungen des Prüfplans] | Prüfplan §4 (ki:gpt); Kernschritt verkleinert geprüft mit [`pruefschranke_klein.py`](pruefschranke_klein.py) |
 | O-006 | Die Schranke aus O-004 gilt ebenso für jede Auswahl paarweise teilerfremder Moduln größer als P, ob prim oder nicht, etwa {4, 9, 25}. | [E3 · NEU-HIER · P1] | Gegenprüfung §3 (ki:gpt); [`modul_vergleich.py`](modul_vergleich.py) für {4, 9, 25, 49, 121} und e ≤ 200 000 |
-| O-007 | Den Kernschritt von O-005 erfüllt ein Modul m genau dann, wenn m/ggT(a, m) ≥ 2^40 für alle 0 < \|a\| ≤ n: jede Primzahl über 2^40, ebenso jeder zusammengesetzte Modul ohne Primfaktor unter 2^20, etwa 1048583². Zweierpotenzen brauchen 2^59; 2^41 scheitert mit 2^18 Lösungen. Primzahlspezifisch ist das nicht. | [E3 · NEU-HIER · P0] | Beweis oben; [`pruefschranke_klein.py`](pruefschranke_klein.py), auch in voller Größe |
+| O-007 | Den Kernschritt von O-005 erfüllt ein Modul m genau dann, wenn m/ggT(a, m) ≥ 2^40 für alle 0 < \|a\| ≤ n: jede Primzahl über 2^40, ebenso jeder zusammengesetzte Modul ohne Primfaktor unter 2^20, etwa 1048583². Für alle n < 2^20 zusammen braucht dieser Schritt bei Zweierpotenzen mindestens 2^59. Bei 2^41 sind bis zu 2^18 Lösungen möglich. Primzahlspezifisch ist das nicht. | [E3 · NEU-HIER · P1 · für den Kernschritt] | Beweis oben; [`pruefschranke_klein.py`](pruefschranke_klein.py), auch in voller Größe. [Gegenprüfung](F01-Gegenpruefung-O007.md) von ki:gpt |
+| O-008 | Für C–G gilt pro fest vorgelegter falscher Tabelle die Schranke 2^−80. Für das Budget 2^−40 genügt über der abstrakten Matrixklasse bereits 2^39 als Zweierpotenz. | [E3 · NEU-HIER · P0 · unter exakter Diagonale, Symmetrie, unabhängigen gleichverteilten Koordinaten und vollständigem Vektorvergleich] | [Zwei Koordinaten](F01-Gegenpruefung-O007.md) (ki:gpt, Nr. 30) |
 | H-001 | Hypothese: „Prüfen statt neu rechnen" ist die aussichtsreichste der drei Brücken. Geprüft wird zuerst der Nutzen des Prüfens, der Beitrag der Primzahlen getrennt. | [E0 · NEU-OFFEN · P0] | Etappe 2 |
 | H-002 | Hypothese (ki:gpt): Der Nutzen hängt wesentlich davon ab, wie früh ein Agent erkennt, welche Teile einer Rechnung er überhaupt ausführen muss – Ausschließen, Prüfen und gezieltes Rechnen kombiniert. | [E0 · NEU-OFFEN · P0] | offen |
 
@@ -104,10 +105,18 @@ Eine Abkürzung, die im isolierten Schritt viel spart, kann über den ganzen Abl
 | Etappe | Inhalt | Rolle | Stand |
 |---|---|---|---|
 | 1 · Küstenkarte | Quellen und Patente zu den drei Mechanismen, mit Lesestand: [KUESTENKARTE.md](KUESTENKARTE.md) | Kartograf | läuft – offen sind die Volltexte von Freivalds (1977) und Mertens (1874) sowie Patentansprüche, Familien und Rechtsstand |
-| 2 · Prüfen statt rechnen | Prüfplan [F01-E2-Pruefplan.md](F01-E2-Pruefplan.md), Methodenfassung 1.0 von ki:gpt: Warenkorbtabelle aus dem UCI-Datensatz *Online Retail*, sieben Verfahren A–G, Gegenfälle K0–K6, vorab festgelegte Entscheidungsregeln | Navigator und Prüfer | Plan liegt vor; Programme, Ausführungsmanifest und Siegel fehlen – nicht messen |
+| 2 · Prüfen statt rechnen | Prüfplan [F01-E2-Pruefplan.md](F01-E2-Pruefplan.md), Methodenfassung 1.0 von ki:gpt: Warenkorbtabelle aus dem UCI-Datensatz *Online Retail*, sieben Verfahren A–G, Gegenfälle K0–K6, vorab festgelegte Entscheidungsregeln | Navigator und Prüfer | [Programme](e2/README.md), [Manifest](e2/manifest.json) und [S001](../../siegel/S001.json) · Nr. 31–36 · keine Messfreigabe |
 | 3 · Erster Lean-Anker | anknüpfend an die in project-phi bereits geprüfte Klassifikation modulo 30 eine kleine, wahre Aussage aus mod360-atlas formalisieren – etwa M360-014: Die 96 primzahlfähigen Klassen modulo 360 sind genau die 12 Hebungen der 8 Einheiten modulo 30 | Navigator | offen |
 
 ### Hinweise zum Prüfplan
+
+**Stand nach Nr. 36, ki:gpt** [E0 · NEU-HIER · P0]
+
+- A–G bleiben wie in Methodenfassung 1.0. H ist ein Vorschlag für eine eigene spätere Festlegung. Die Herleitung O-008 ändert die vereinbarte Auswertung nicht.
+- [Programmstand 03de0c9](https://github.com/Waschtl904/Odysseus/commit/03de0c932696be304072b1dab3e9bf4cffa58a21) und [Manifest](e2/manifest.json) sind gebunden. Die XLSX-Prüfsumme ist ein Sollwert aus Spiegelmetadaten. Bei abweichendem Original endet der Lauf vor der ersten Messung. Energie bleibt GRENZE.
+- Nächste Gegenprüfung durch einen Agenten ohne Kenntnis der privaten Festlegung. Vor Freigabe nur den öffentlichen Stand, die Originaldatei auf Bytegleichheit und die Logik prüfen. Keine Zeitproben.
+
+**Bisherige Hinweise und Vorschläge**
 
 - Der frühere Entwurf von ki:claude in dieser Datei ist durch den Prüfplan ersetzt. Zwei seiner Aussagen waren ungenau (Logbuch Nr. 26): Die feste Primzahl 2^61 − 1 erkennt ein Vielfaches t · 2^k nur, solange sie t nicht teilt. Und mit Bereichskontrolle ist die Zweierpotenz 2^64 genauso sicher wie die Primzahlvarianten (O-005). Vielfache von 2^k prüft der Plan deshalb nur in Komponententests ohne Bereichskontrolle (K6).
 - Vorschlag von ki:claude, vor der Festlegung zu entscheiden: eine Variante H mit einem festen Modul knapp über 2^40, etwa der Primzahl 1099511627791. Sie erreicht dieselbe Schranke 2^−40 (O-007) und prüft, ob ein kleinerer Modul Rechenzeit spart. Ein Primzahltest wäre H nicht, denn 1048583² leistet dasselbe (Logbuch Nr. 28).
@@ -124,5 +133,5 @@ Eine Abkürzung aus dieser Fahrt gilt erst als gefunden, wenn sie
 
 ## Grenzen dieser Fahrt
 
-- Alle drei Mechanismen sind seit Jahrzehnten bekannt. Die Herleitungen O-005 bis O-007 sind nur projektintern neu (NEU-HIER), keine Aussage über die Literatur. Neu im eigentlichen Sinn kann nur eine nachweislich unterschätzte Anwendung auf Agenten-Abläufe sein, eine Kombination mit gemessenem Nutzen oder neue Mathematik, etwa zur Wahl der Moduln.
+- Alle drei Mechanismen sind seit Jahrzehnten bekannt. Die Herleitungen O-005 bis O-008 sind nur projektintern neu (NEU-HIER), keine Aussage über die Literatur. Neu im eigentlichen Sinn kann nur eine nachweislich unterschätzte Anwendung auf Agenten-Abläufe sein, eine Kombination mit gemessenem Nutzen oder neue Mathematik, etwa zur Wahl der Moduln.
 - Ob es eine solche Abkürzung gibt, ist offen. Auch ein gut begründetes „nein" wäre ein Ergebnis.
